@@ -41,6 +41,7 @@ These changes are being staged and are **not in v1.3.0**:
 - a chapter 09 Ruckig/TOPP-RA comparison with a jerk-limit slider and experiment presets;
 - a grid view for appendix A2 and a progress command covering exercises, challenges and the capstone;
 - per-class exercise variants for instructors, alongside the existing challenge scene seeds;
+- a fairer monthly leaderboard: scoring seeds kept secret until the month closes, committed to by their SHA-256 when it opens, so an entry tuned to the practice seeds can't win;
 - Zensical's modern appearance.
 
 ## Later: v2.0 and optional extras
