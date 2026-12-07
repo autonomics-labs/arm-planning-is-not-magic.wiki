@@ -24,7 +24,7 @@ Full rules and par details live in **[`exercises/README.md`](https://github.com/
 ## How the monthly leaderboard will work (v1.2)
 
 - **Submit:** Once the monthly thread opens in **[Discussions → Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell)**, post a link to your `my_challenges.py`.
-- **Fair scoring:** Entries will be evaluated on freshly picked scene variants (`--scene-seed` moving both the obstacles and the goal so pre-recorded paths cannot win), inside a sandboxed Linux Docker container (`--network none`, read-only mount, CPU/time limit).
+- **Fair scoring:** Entries will be evaluated on freshly picked scene variants (`--scene-seed` moving both the obstacles and the goal so pre-recorded paths cannot win). A maintainer re-scores your `my_challenges.py` with `tools/validate_challenge.py`, which runs it in the course's sandbox (`tools/sandbox.py`): a Linux Docker container with no network, a read-only copy of the course and of your entry, one writable folder, and limits on memory, CPUs, processes and time. Code that tries more than planning (writing elsewhere, reaching the network, editing the scorer) simply fails there. The steps are in [CONTRIBUTING.md](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/CONTRIBUTING.md#running-the-monthly-challenge-maintainers).
 - **Ranking:** Median score across 3 runs; ties are broken by the earlier post.
 
 *Watch [Discussions](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions) and the [Roadmap](Roadmap) for the month-1 announcement.*
