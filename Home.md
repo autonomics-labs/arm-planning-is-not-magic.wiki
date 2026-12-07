@@ -26,4 +26,4 @@ Welcome to the community and practical companion wiki for **[Arm Planning Is Not
   - [Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell) — challenge scores, class adaptations, and projects
   - [Ideas](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/ideas) — proposals for new chapters, widgets, or features
 - **Issues:** [Open an issue](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/new/choose) for bugs, wrong numbers, or lesson feedback
-- **Videos repository:** [autonomics-labs/arm-planning-videos](https://github.com/autonomics-labs/arm-planning-videos) — short screencasts and widget recordings for the course (being populated for v1.2)
+- **[Course videos](https://autonomics-labs.github.io/arm-planning-videos/):** 7 narrated videos with timed captions are live for v1.1.1 (chapters 00, 01, 03–06, and 08). Chapters 02, 07, 09, and 10, plus the capstone, have no video yet. [Videos repository](https://github.com/autonomics-labs/arm-planning-videos).

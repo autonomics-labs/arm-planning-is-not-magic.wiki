@@ -18,7 +18,8 @@ Run tests with `pytest tests/` (or `pytest tests/ -m "not ompl"` if OMPL isn't i
 Browse open issues labelled **[`good first issue`](https://github.com/autonomics-labs/arm-planning-is-not-magic/labels/good%20first%20issue)** (for example `#68`–`#77`, covering a new capsule obstacle shape, extra OMPL planners, a new challenge, demo CLI flags, chapter figures, and tests).
 
 - Each issue lists exact file paths, numbered steps, acceptance criteria, and test commands.
-- Leave a comment asking to take it; a maintainer will assign it to you and can volunteer to mentor (`mentor-available`) through to a merged PR.
+- Leave a comment asking to take it; a maintainer will assign it to you.
+- **Coming in v1.2:** A mentoring workflow using the `mentor-available` label, with maintainer guidance through to a merged PR. See the [Roadmap](Roadmap).
 
 ## 2. Report a mistake or confusing explanation
 

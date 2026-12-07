@@ -12,4 +12,5 @@
 - [Repository](https://github.com/autonomics-labs/arm-planning-is-not-magic)
 - [Discussions](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions)
 - [Issues](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues)
-- [Videos repo](https://github.com/autonomics-labs/arm-planning-videos)
+- [Course videos (7 narrated videos live)](https://autonomics-labs.github.io/arm-planning-videos/)
+- [Videos repository](https://github.com/autonomics-labs/arm-planning-videos)
