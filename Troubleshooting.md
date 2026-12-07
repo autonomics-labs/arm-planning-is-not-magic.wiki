@@ -1,0 +1,115 @@
+# Troubleshooting
+
+For standard setup instructions, start with **[00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/00_setup/)** on the docs site. This page covers OS-specific install notes, Meshcat, OMPL, and common errors.
+
+---
+
+## 1. Install by OS and environment
+
+### Linux (`x86_64` and `aarch64`)
+- **Python:** Needs **3.10–3.13** (`ompl` has no wheels for 3.14 yet).
+- **Install:**
+  ```bash
+  git clone https://github.com/autonomics-labs/arm-planning-is-not-magic.git
+  cd arm-planning-is-not-magic
+  python3 -m venv .venv && source .venv/bin/activate
+  pip install -e ".[all]"
+  ```
+- **ARM Linux (`aarch64`):** `toppra` builds a small C extension from source, so install a C compiler first (e.g. `build-essential` on Ubuntu/Debian).
+- **Local notebooks:** Add the `notebooks` extra if you run Jupyter locally: `pip install -e ".[all,notebooks]"`.
+
+### macOS 15+ (Apple Silicon or Intel)
+- **Python version:** Stock macOS `python3` can be 3.9, which is too old. Install Python 3.12 (or 3.10–3.13), e.g. `brew install python@3.12`.
+- **C compiler for `toppra`:** On macOS, `pip` builds `toppra` from source. Run `xcode-select --install` once first if you don't already have Command Line Tools.
+- Then create a venv and run `pip install -e ".[all]"` (or `".[all,notebooks]"`).
+
+### macOS older than 15
+- OMPL's prebuilt macOS `pip` wheels require **macOS 15 or newer**.
+- **Recommended workaround:** Use **Docker** (see below).
+- **No-Docker partial install:** You can still run kinematics, collision checking, from-scratch NumPy planners (`planners/scratch.py`), smoothing, TOPP-RA, Ruckig, and the non-OMPL tests without OMPL:
+  ```bash
+  pip install -e ".[meshcat]"
+  pytest tests/ -m "not ompl"
+  ```
+- **Last resort:** Build OMPL from source with `-DOMPL_BUILD_PYBINDINGS=ON` ([OMPL installation guide](https://ompl.kavrakilab.org/installation.html)).
+
+### Windows
+- OMPL publishes no native Windows wheels. Pick one of:
+  1. **WSL2 (recommended):** Install [WSL2](https://learn.microsoft.com/windows/wsl/install) with Ubuntu, then follow the Linux steps above inside your WSL terminal.
+  2. **Docker:** See below.
+
+### Docker
+Use Docker on Windows without WSL2, on macOS older than 15, or when you want an isolated environment. Full details are in [`docker/README.md`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/docker/README.md).
+
+```bash
+cd docker
+make build   # or: docker compose build
+make up      # or: docker compose up -d
+make shell   # or: docker compose exec arm-planning bash
+```
+
+- `make demo` and `make test` run in a throwaway container (`make up` is not needed).
+- **Permission issues on mounted Linux volumes:**
+  ```bash
+  docker compose down
+  sudo chown -R $USER:$USER ..
+  docker compose up -d
+  ```
+
+### Google Colab
+- Open any notebook via its **Open in Colab** badge in the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/#course-map).
+- The first code cell detects Colab and runs `%pip install -q "arm-planning-is-not-magic @ git+https://github.com/autonomics-labs/arm-planning-is-not-magic.git"` automatically (~1 minute on a fresh runtime).
+- **Note:** The 3D Meshcat demos (`demos/00_start_here.py`, `demos/03_ik_goal_meshcat.py`, `demos/05_planners_meshcat.py`) are built for local installs; run them with `--headless` if you want terminal-only output without a browser viewer.
+
+---
+
+## 2. Meshcat viewer and port issues
+
+- **Which URL to open:** Meshcat demos (`00_start_here.py`, `03_ik_goal_meshcat.py`, `05_planners_meshcat.py`) start a local web server on port `7000` (or the next free port) and print `==> Open in browser: http://127.0.0.1:…/static/`.
+- **Meshcat inside Docker:** The container runs Meshcat on port `7000`, which [`docker/docker-compose.yml`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/docker/docker-compose.yml) maps to **port `7001`** on your host. Open **`http://127.0.0.1:7001/static/`** in your host browser—not the `7000` URL printed inside the container.
+- **Remote lab machine (SSH):** Forward the printed port from your local machine, then open the printed URL locally:
+  ```bash
+  ssh -L 7000:localhost:7000 user@host
+  ```
+- **JupyterHub or headless machine:** Run demos with `--headless`, or use the notebooks and the [docs site widgets](https://autonomics-labs.github.io/arm-planning-is-not-magic/) instead.
+- **Shared or public Wi-Fi:** Meshcat listens on all network interfaces (`0.0.0.0`), so anyone on the same network could view the page. Run Meshcat demos on a trusted network or pass `--headless`.
+
+---
+
+## 3. OMPL issues
+
+- **Verify OMPL is available:**
+  ```bash
+  python -c "from planners import OMPL_AVAILABLE; print('OMPL available:', OMPL_AVAILABLE)"
+  ```
+  If this prints `False`, make sure your virtual environment is active and re-run `pip install -e ".[all]"` (requires Linux or macOS 15+, Python 3.10–3.13).
+- **`import ompl` fails inside Docker:** Rebuild the image without cache: `cd docker && make rebuild`.
+- **`RRT*` shows `0/1` or times out in `demos/05_planners_meshcat.py --execute --headless`:** In `--headless` mode, `base_timeout` is clamped to `1.0 s` (`2.0 s` for `RRT*`), which can be tight for single-tree `RRT*`. Run without `--headless` to give it the full interactive budget.
+
+---
+
+## 4. Common errors and fixes
+
+| Symptom / Error | Cause | Fix |
+|---|---|---|
+| `ModuleNotFoundError: No module named 'pytest'` (or `The exercise checks need pytest`) when running `python -m exercises check NN` | `pytest` wasn't installed (e.g. an older clone before `pytest` moved into `[all]`, or missing extra) | Run `pip install -e ".[all]"` (or `pip install -e ".[all,test]"` on older clones) inside your venv |
+| `jupyter: command not found` when running `jupyter notebook notebooks/...` | `[all]` does not install Jupyter | Run `pip install -e ".[all,notebooks]"` inside your venv (re-run after `git pull` on older clones) |
+| First demo or Python run appears to hang for 20–30 s | Matplotlib is building its font cache for the first time (`Matplotlib is building the font cache; this may take a moment.`) | Wait 20–30 s once; every run after that takes 1–2 s |
+| `AssertionError: BUG: start in collision` (or `goal in collision`) | The start or goal joint configuration is inside an obstacle | Move `Q_START` or `Q_GOAL` out of collision (see [00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/00_setup/)) |
+| `python -m exercises check NN` prints `waiting` | The stub in `exercises/chNN_*.py` is untouched and still raises `NotImplementedError` | Replace `raise NotImplementedError(...)` with your implementation |
+| `pytest exercises/checks/test_chNN.py --junitxml=...` exits 0 on a blank submission | Untouched `NotImplementedError` stubs are reported as **skipped** by pytest (`failures="0"`, `skipped="N"`) | Grade with `python -m exercises check NN` (exits 0 only when all checks pass), or require `failures="0"` **and** `skipped="0"` with `-rs` |
+| `demos/07_plan_and_time.py --shortcut-iterations` fails | `--shortcut-iterations` expects an integer value | Pass a number, e.g. `--shortcut-iterations 0` |
+| Matplotlib error in local notebooks | Incompatible Matplotlib / `matplotlib-inline` version | Reinstall `pip install -e ".[notebooks]"` (pins `matplotlib>=3.10,<3.12` and `matplotlib-inline==0.2.2`) |
+
+---
+
+## Still stuck?
+
+Ask in **[Discussions → Q&A](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/q-a)** or **[open an issue](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/new/choose)** with:
+1. The exact command you ran
+2. The full terminal output
+3. The output of:
+   ```bash
+   python -c "import sys, numpy; print(sys.version, numpy.__version__)"
+   ```
+   (plus `from planners import OMPL_AVAILABLE; print(OMPL_AVAILABLE)` if it involves planning).
