@@ -1,30 +1,36 @@
-# Challenge Leaderboard *(Coming in v1.2)*
+# Challenge Leaderboard
 
-> **Placeholder notice:** The public monthly leaderboard is **on hold until v1.2**, when the challenge scorer update (`--scene-seed` variant scenes and median-of-3 scoring in `exercises/challenges.py`) lands.
+**Multi-seed scoring shipped in v1.2.0; sandboxed maintainer verification shipped in v1.2.2.** The current course release is v1.3.0. Check [Discussions → Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell) for a monthly thread and its seeds; this wiki is the guide, not a live ranking.
 
----
+## Practise locally
 
-## Try the challenges locally today
-
-Edit `exercises/my_challenges.py` and score your planners and trajectory timer against the repo's reference ("par"):
+Edit `exercises/my_challenges.py` and compare your entry with the course's reference ("par"):
 
 ```bash
 python -m exercises challenge
+python -m exercises challenge --json
+python -m exercises challenge --scene-seed 0   # public practice scene only
 ```
 
 The three challenges (lower wins):
-1. **`fewest-checks`** — fewest collision-checker calls to plan a UR5 around three obstacles (every returned edge is re-verified at `0.02 rad`).
-2. **`shortest-path`** — shortest joint-space path length (`rad`) on the same obstacle scene.
-3. **`fastest-trajectory`** — shortest trajectory duration (`s`) along a 12-waypoint path within velocity/acceleration limits and `0.01 rad` deviation.
 
-Full rules and par details live in **[`exercises/README.md`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/exercises/README.md)** (and on the [docs site Exercises page](https://autonomics-labs.github.io/arm-planning-is-not-magic/exercises/)).
+1. **`fewest-checks`:** collision-checker calls while planning the UR5 around three obstacles; returned edges are re-checked every 0.02 rad.
+2. **`shortest-path`:** joint-space path length in radians on those scenes.
+3. **`fastest-trajectory`:** duration of a trajectory within velocity/acceleration limits and 0.01 rad of the given path.
 
----
+Default scoring uses scene seeds **1, 2 and 3**. The score is the median, and an entry that fails any variant is invalid. Compare entry and par in the same environment: macOS BLAS rounding can differ by a few checks. Public verification uses Linux.
 
-## How the monthly leaderboard will work (v1.2)
+Full rules are on the [Exercises page](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/) and in [`exercises/challenges.py`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.3.0/exercises/challenges.py).
 
-- **Submit:** Once the monthly thread opens in **[Discussions → Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell)**, post a link to your `my_challenges.py`.
-- **Fair scoring:** Entries will be evaluated on freshly picked scene variants (`--scene-seed` moving both the obstacles and the goal so pre-recorded paths cannot win). A maintainer re-scores your `my_challenges.py` with `tools/validate_challenge.py`, which runs it in the course's sandbox (`tools/sandbox.py`): a Linux Docker container with no network, a read-only copy of the course and of your entry, one writable folder, and limits on memory, CPUs, processes and time. Code that tries more than planning (writing elsewhere, reaching the network, editing the scorer) simply fails there. The steps are in [CONTRIBUTING.md](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/CONTRIBUTING.md#running-the-monthly-challenge-maintainers).
-- **Ranking:** Median score across 3 runs; ties are broken by the earlier post.
+## Submit and verify
 
-*Watch [Discussions](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions) and the [Roadmap](Roadmap) for the month-1 announcement.*
+- **Submit to the current monthly thread:** use its fresh scene seeds, and include the JSON result and a link to `my_challenges.py`. The seeds move the goal, obstacles and timing path; a saved practice path is insufficient.
+- **A maintainer re-scores the code:** `tools/validate_challenge.py` checks the result and entry hash, runs the entry and par through `tools/sandbox.py`, and independently verifies returned paths and trajectories.
+- **The sandbox is required by default:** set `SANDBOX_IMAGE` or pass `--sandbox-image`. Both entries run in Linux Docker containers with no network, a read-only system/course, temporary writable space and limits on memory, CPUs, processes, output and time. The validator refuses to run submitted code without an image. `--unsafe-host` is an explicit escape for code you trust; `--schema-only` checks format without executing submitted code.
+- **Rank verified results only:** a fewest-checks score is **HELD** for review if an entry reaches into the scorer or collision checker beyond ordinary calls. A container contains the code; it does not prove that its reported check count is honest.
+
+The exact image-build and verification commands live in [CONTRIBUTING — Running the monthly challenge](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.3.0/CONTRIBUTING.md#running-the-monthly-challenge-maintainers).
+
+## A longer project
+
+The released [capstone](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/) has its own seeded cup-transfer referee and no-spill badge. Run `python -m exercises capstone`; its scores are separate from these three challenges.

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-For standard setup instructions, start with **[00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/00_setup/)** on the docs site. This page covers OS-specific install notes, Meshcat, OMPL, and common errors.
+For standard setup instructions, start with **[00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/)** on the docs site. This page covers OS-specific install notes, Meshcat, OMPL, and common errors.
 
 ---
 
@@ -15,20 +15,21 @@ For standard setup instructions, start with **[00 Setup](https://autonomics-labs
   python3 -m venv .venv && source .venv/bin/activate
   pip install -e ".[all]"
   ```
-- **ARM Linux (`aarch64`):** `toppra` builds a small C extension from source, so install a C compiler first (e.g. `build-essential` on Ubuntu/Debian).
+- **ARM Linux (`aarch64`):** use **toppra 0.6.3** until newer compatible wheels exist. It builds a small C extension from source, so install a C compiler first (e.g. `build-essential` on Ubuntu/Debian). Linux x86_64 currently gets newer prebuilt wheels.
 - **Local notebooks:** Add the `notebooks` extra if you run Jupyter locally: `pip install -e ".[all,notebooks]"`.
 
 ### macOS 15+ (Apple Silicon or Intel)
 - **Python version:** Stock macOS `python3` can be 3.9, which is too old. Install Python 3.12 (or 3.10–3.13), e.g. `brew install python@3.12`.
-- **C compiler for `toppra`:** On macOS, `pip` builds `toppra` from source. Run `xcode-select --install` once first if you don't already have Command Line Tools.
+- **C compiler for `toppra`:** use **toppra 0.6.3** until newer compatible Mac wheels exist. Run `xcode-select --install` once first if you don't already have Command Line Tools; `pip` builds the solver from source.
 - Then create a venv and run `pip install -e ".[all]"` (or `".[all,notebooks]"`).
+- If you explicitly requested a newer TOPP-RA release and pip reports no matching distribution, install `pip install "toppra==0.6.3"`, then repeat the course install. Newer releases currently lack Mac/ARM wheels and a usable source distribution. v1.3.0 adds source-build CI for 0.6.3 on macOS and Linux ARM; the native solver is separate from the browser's `toppra_lite` fallback.
 
 ### macOS older than 15
 - OMPL's prebuilt macOS `pip` wheels require **macOS 15 or newer**.
 - **Recommended workaround:** Use **Docker** (see below).
 - **No-Docker partial install:** You can still run kinematics, collision checking, from-scratch NumPy planners (`planners/scratch.py`), smoothing, TOPP-RA, Ruckig, and the non-OMPL tests without OMPL:
   ```bash
-  pip install -e ".[meshcat]"
+  pip install -e ".[meshcat,test]"
   pytest tests/ -m "not ompl"
   ```
 - **Last resort:** Build OMPL from source with `-DOMPL_BUILD_PYBINDINGS=ON` ([OMPL installation guide](https://ompl.kavrakilab.org/installation.html)).
@@ -56,9 +57,17 @@ make shell   # or: docker compose exec arm-planning bash
   docker compose up -d
   ```
 
+### Browser notebooks (JupyterLite beta, released in v1.3.0)
+
+- Use **Run in your browser** in the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map). The shared app is at `/lite/`; it is not inside a docs-version folder.
+- **Supported:** notebooks **01–07 and 10**, without an account. The first visit downloads about **55 MB** of Python and packages from the course site. Let the kernel finish starting before running a cell.
+- **Notebooks 08 and 09:** use Colab or a local install. The disclosed NumPy `toppra_lite` fallback does not provide 08's real-solver internals or 09's Ruckig.
+- **Work disappears after clearing browser storage:** edits live on that device. Download notebooks you want to keep, especially on shared lab machines.
+- **Blank page or kernel not starting:** reload in a current browser, check that site storage is allowed and the course site is reachable, and allow the first download to complete. Use Colab or a local install if the browser cannot keep the runtime.
+
 ### Google Colab
-- Open any notebook via its **Open in Colab** badge in the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/#course-map).
-- The first code cell detects Colab and runs `%pip install -q "arm-planning-is-not-magic @ git+https://github.com/autonomics-labs/arm-planning-is-not-magic.git"` automatically (~1 minute on a fresh runtime).
+- Open any notebook via its **Open in Colab** badge in the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map).
+- The first code cell detects Colab and installs the course automatically. In released docs, Colab links and install cells are pinned to that release tag. Allow the install cell to finish before running the rest.
 - **Note:** The 3D Meshcat demos (`demos/00_start_here.py`, `demos/03_ik_goal_meshcat.py`, `demos/05_planners_meshcat.py`) are built for local installs; run them with `--headless` if you want terminal-only output without a browser viewer.
 
 ---
@@ -71,7 +80,7 @@ make shell   # or: docker compose exec arm-planning bash
   ```bash
   ssh -L 7000:localhost:7000 user@host
   ```
-- **JupyterHub or headless machine:** Run demos with `--headless`, or use the notebooks and the [docs site widgets](https://autonomics-labs.github.io/arm-planning-is-not-magic/) instead.
+- **JupyterHub or headless machine:** Run demos with `--headless`, or use the notebooks and the [docs site widgets](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/) instead.
 - **Shared or public Wi-Fi:** Meshcat listens on all network interfaces (`0.0.0.0`), so anyone on the same network could view the page. Run Meshcat demos on a trusted network or pass `--headless`.
 
 ---
@@ -95,13 +104,24 @@ make shell   # or: docker compose exec arm-planning bash
 | `ModuleNotFoundError: No module named 'pytest'` (or `The exercise checks need pytest`) when running `python -m exercises check NN` | `pytest` wasn't installed (e.g. an older clone before `pytest` moved into `[all]`, or missing extra) | Run `pip install -e ".[all]"` (or `pip install -e ".[all,test]"` on older clones) inside your venv |
 | `jupyter: command not found` when running `jupyter notebook notebooks/...` | `[all]` does not install Jupyter | Run `pip install -e ".[all,notebooks]"` inside your venv (re-run after `git pull` on older clones) |
 | First demo or Python run appears to hang for 20–30 s | Matplotlib is building its font cache for the first time (`Matplotlib is building the font cache; this may take a moment.`) | Wait 20–30 s once; every run after that takes 1–2 s |
-| `AssertionError: BUG: start in collision` (or `goal in collision`) | The start or goal joint configuration is inside an obstacle | Move `Q_START` or `Q_GOAL` out of collision (see [00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/00_setup/)) |
+| `AssertionError: BUG: start in collision` (or `goal in collision`) | The start or goal joint configuration is inside an obstacle | Move `Q_START` or `Q_GOAL` out of collision (see [00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/)) |
 | `python -m exercises check NN` prints `waiting` | The stub in `exercises/chNN_*.py` is untouched and still raises `NotImplementedError` | Replace `raise NotImplementedError(...)` with your implementation |
 | `pytest exercises/checks/test_chNN.py --junitxml=...` exits 0 on a blank submission | Untouched `NotImplementedError` stubs are reported as **skipped** by pytest (`failures="0"`, `skipped="N"`) | Grade with `python -m exercises check NN` (exits 0 only when all checks pass), or require `failures="0"` **and** `skipped="0"` with `-rs` |
 | `demos/07_plan_and_time.py --shortcut-iterations` fails | `--shortcut-iterations` expects an integer value | Pass a number, e.g. `--shortcut-iterations 0` |
 | Matplotlib error in local notebooks | Incompatible Matplotlib / `matplotlib-inline` version | Reinstall `pip install -e ".[notebooks]"` (pins `matplotlib>=3.10,<3.12` and `matplotlib-inline==0.2.2`) |
 
 ---
+
+## 5. Docs versions, search and offline reading
+
+- **Docs links:** use the [latest released course](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/). The selector offers the latest release per major version and development docs; the browser app at `/lite/` is shared.
+- **Notebook missing from search:** since the v1.2.1 Zensical switch, notebooks are excluded from search so chapter explanations rank first. Open the notebook from its chapter or the navigation.
+- **Offline site navigation does not work from disk:** serve the extracted release zip with `python3 -m http.server` and open the printed local URL. The zip's `OFFLINE.txt` has the steps. PDF and zip downloads are attached to the [v1.3.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.3.0).
+
+## 6. Sandboxed grading and macOS CI
+
+- **"Refusing to grade" / missing sandbox image:** v1.3.0's `instructor/classroom.sh collect` needs `SANDBOX_IMAGE`; leaderboard re-scoring has required it (or `--sandbox-image`) since v1.2.2. Build the course image with `cd docker && docker compose build`, then set `SANDBOX_IMAGE=arm-planning-is-not-magic:latest`. Follow the [instructor kit](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.3.0/instructor/README.md) or [leaderboard guide](Challenge-leaderboard). The explicit `--unsafe-host` escape runs code on your machine; use it only for code you trust.
+- **macOS CI waits about 15 minutes and runs no steps:** GitHub may not have a hosted macOS runner available. This is a runner-assignment failure, not a test hang. Since v1.2.2, macOS runs in a separate advisory **CI (macOS)** workflow so capacity outages do not fail release CI. Actual test failures still appear there and need investigation.
 
 ## Still stuck?
 

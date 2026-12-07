@@ -1,41 +1,51 @@
 # Roadmap
 
-The core **00–10 learning path (~7½ hours)** stays fixed so learners have one clear, finished path. New topics ship as optional chapters, appendices, CLI flags, widgets, and instructor tooling.
+**Current release: [v1.3.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.3.0), released 2026-12-07.** Chapters **00–10 (~6.5 hours)** remain the main path; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional.
 
-> **Current release:** **v1.1.1** — tightens the UR5 collision capsules with 6 housing capsules so no mesh vertex sticks out (`#86`), re-baselines par numbers and figures, and sets OMPL's edge-checking resolution to `0.05 rad` to match the rest of the course.
+## Released: v1.2.0 — Footing and bridges
 
----
+- **Three ways in:** browser widgets, Colab notebooks or a full local install, explained on the [home page](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#three-ways-in).
+- **Jacobian ellipse explorer:** see how damping bounds joint speed near a singularity in [chapter 02](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/02_forward_kinematics/).
+- **More robots:** UR3e and UR10e models alongside the UR5, selectable in demos 00 and 07.
+- **Fairer challenges:** median scores over three seeded scene variants, JSON results and a maintainer validator. See [Challenge leaderboard](Challenge-leaderboard).
+- **Trajectory export:** `derivatives=True` returns the parameterizer's own velocities and accelerations, with ROS-shaped JSON and CSV export.
+- **MoveIt 2 bridge:** the optional [appendix A4](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A4_moveit_bridge/) maps course concepts to MoveIt and exports the demo scene without requiring ROS for the course.
+- **Docs and community:** better search, accessibility and privacy documentation, triage and mentoring guidance, and links to the narrated videos and this wiki.
 
-## Coming in v1.2 (Target: January 2027) — Footing and Bridges
+## Released: v1.2.1 — Zensical
 
-The features below are coming in v1.2; the current release is v1.1.1. The first seven course videos are already live, as noted below.
+The docs now build with **Zensical**. This release keeps the familiar light/dark appearance, improves search, and adds live preview and PDF export. Notebook pages remain available in the navigation but are excluded from search.
 
-- **Challenge scorer fix & first monthly leaderboard:** Update `exercises/challenges.py` to score entries on `--scene-seed` variants (median of 3 seeds, moving both obstacles and goal so recorded paths cannot skip collision checks), then launch the sandboxed monthly [Challenge leaderboard](Challenge-leaderboard). ([#99](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/99))
-- **Community workflow (coming in v1.2):** Add daily triage scripts and guidelines for the `needs-triage`, `needs-info`, `confirmed`, and `mentor-available` labels, plus mentored [`good first issue`](https://github.com/autonomics-labs/arm-planning-is-not-magic/labels/good%20first%20issue) guidelines. ([#100](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/100))
-- **Docs site upgrades:** Decouple Markdown pre-processing (`site_prep.py`) from MkDocs hooks, improve search ranking (so chapters rank above notebook code outputs), add a privacy page and per-chapter *"Was this chapter clear?"* links, fix screen-reader issues, and trial [Zensical](https://zensical.org/) ahead of Material for MkDocs's May 2027 end of life (`#66`). ([#101](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/101))
-- **Three ways in (home page) & lazy Ruckig import:** Surface the three entry paths (browser widgets / Colab notebooks / local install) right at the top of the home page, and defer importing Ruckig until used. ([#102](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/102))
-- **New widget — Jacobian ellipse explorer:** Interactive velocity/manipulability ellipse and singularity explorer for Chapter 02 (Forward kinematics & the Jacobian). ([#103](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/103))
-- **TOPP-RA `derivatives=True` & trajectory export:** Expose TOPP-RA's own joint velocities and accelerations directly, plus JSON/YAML (`trajectory_msgs/JointTrajectory` format) and CSV trajectory export. ([#104](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/104))
-- **Appendix A4 — MoveIt 2 bridge:** A 14-row concept map linking course concepts to MoveIt 2 configs, a `moveit_export.py` exporter, and an optional ROS 2 walkthrough (keeping the course and CI ROS-free). ([#105](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/105))
-- **More robots — Phase 1:** Robot-agnostic URDF chain reader and `--robot ur3e` / `--robot ur10e` flags on demos (using BSD-licensed meshes). ([#106](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/106))
-- **Course videos (already live):** [Watch 7 narrated videos with timed captions](https://autonomics-labs.github.io/arm-planning-videos/) for chapters 00, 01, 03–06, and 08, recorded for v1.1.1. Chapters 02, 07, 09, and 10, plus the capstone, have no video yet. [Videos repository](https://github.com/autonomics-labs/arm-planning-videos). ([#107](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/107))
+## Released: v1.2.2 — Sandboxed scoring and macOS CI
 
----
+- **Leaderboard re-scoring is sandboxed:** `tools/validate_challenge.py` uses `tools/sandbox.py` and refuses to run submitted code without a Docker image. Entry and par run on Linux with no network, a read-only system/course and resource limits.
+- **macOS CI is separate and advisory:** a shortage of hosted macOS runners no longer fails the release CI workflow. A job that never receives a runner has not run or hung a test; actual failures remain visible in **CI (macOS)**.
 
-## v1.3 (Target: February–March 2027) — Depth and Zero-Install Notebooks
+## Released: v1.3.0 — Depth and browser notebooks
 
-- **Docs engine switch, versioned docs & offline PDF/zip:** Switch to Zensical by 2027-02-28 if the v1.2 trial passes (otherwise pin Material 9 with `pip-audit` in CI), publish versioned docs (`v1` alongside `dev`), and attach a full printable PDF and offline HTML zip to each GitHub Release. ([#66](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/66), [#108](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/108))
-- **Browser-first JupyterLite beta:** Run 8 of the 10 notebooks (`01`–`07` and `10`) completely in the browser with Pyodide and a lightweight `toppra-lite` fallback—no local install or Google account needed (chapters 08 and 09 still use Colab or a local install for Ruckig). Also add widget presets for chapter 09 and Appendix A2. ([#109](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/109))
-- **Chapter 11 (optional advanced): Constrained & Cartesian motion:** Straight-line IK stepping (`cartesian_line`), OMPL constrained planning, and why unconstrained path smoothing breaks task-space constraints. ([#110](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/110))
-- **Capstone project (`python -m exercises capstone`):** A 2–3 hour end-to-end pick-and-place task (pick up a cup from a shelf and place it on a table) combining FK/IK, attached-object collision capsules, planning, smoothing, timing, and tracking—plus a "no-spill" tier using chapter 11. ([#111](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/111))
-- **Appendix A1 rewrite (CHOMP):** Replace the 2-D toy with a runnable NumPy CHOMP trajectory optimizer using analytic Jacobian gradients and an honest comparison against RRT-Connect. ([#112](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/112))
-- **New widget — tracking controller simulator:** Interactive PD + feedforward + latency simulator for Chapter 10. ([#113](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/113))
-- **Instructor kit (`instructor/`):** Plain-GitHub class setup (`classroom.sh`, replacing the retired GitHub Classroom), a batch gradebook script (`tools/grade_class.py`), generated Marp slide decks (with live widgets in HTML), printable 2-page A4 lab handouts, and `--scene-seed` variant challenge scenes. ([#114](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/114))
+- **Versioned docs:** `/latest/` points to the newest release; `/v1/` holds the newest 1.x release and `/dev/` tracks development. Release docs pin source links, Colab links and install cells to their tag. The selector changes versions; a major-version folder is not an immutable copy of every patch release.
+- **Downloads:** the [release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.3.0) includes a full PDF and offline site zip. Serve the extracted zip with `python3 -m http.server`.
+- **JupyterLite beta:** eight notebooks (01–07 and 10) run in the browser at the shared `/lite/` app, reached from the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map). A disclosed NumPy `toppra_lite` implementation stands in for the timing steps there. Notebook 08 needs TOPP-RA internals and 09 needs Ruckig; use Colab or a local install for those.
+- **Optional [chapter 11](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/):** Cartesian IK stepping and OMPL constrained planning.
+- **[Capstone](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/):** a 2–3 hour cup pick-and-place project, checked through planning, attached-object collisions, timing and tracked execution, with an optional no-spill badge.
+- **Runnable CHOMP:** [appendix A1](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A1_ceres_and_trajectory_optimization/) compares a NumPy trajectory optimizer with sampling and sample-then-optimize.
+- **Controller simulator:** the [chapter 10](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/10_controllers_and_execution/) widget exposes gains, feedforward, model error, spacing and latency.
+- **Instructor kit:** release-pinned class templates, per-push feedback, deadline collection, sandboxed grading, Marp slides and printable A4 handouts. See [For instructors](For-instructors).
+- **Mac/ARM coverage:** CI builds TOPP-RA 0.6.3 from source on macOS and Linux ARM, matching what learners can install until newer wheels exist. See [Troubleshooting](Troubleshooting).
 
----
+## Coming: v1.4 — More ways to inspect and practise
 
-## v2.0 (Target: Q2 2027) — Clean-up and Optional Extras
+These changes are being staged and are **not in v1.3.0**:
 
-- **Breaking removals only** (only after versioned docs pin a `v1` snapshot of the site): Remove helpers deprecated in v1.1.0 (`core/pose_utils` quaternion/Euler helpers, legacy `visualization` re-exports, and 3 unused Meshcat methods).
-- **More robots — Phase 2 (optional):** Add a 7-DOF Franka Panda example with damped least-squares IK and a redundancy lesson.
-- **New widget — nearest-neighbour search explorer (if time):** Interactive nearest-neighbour scaling explorer for Appendix A3.
+- a trajectory scrubber in chapter 07 comparing one smooth curve, stops at waypoints and uniform scaling;
+- a chapter 09 Ruckig/TOPP-RA comparison with a jerk-limit slider and experiment presets;
+- a grid view for appendix A2 and a progress command covering exercises, challenges and the capstone;
+- per-class exercise variants for instructors, alongside the existing challenge scene seeds;
+- Zensical's modern appearance.
+
+## Later: v2.0 and optional extras
+
+- Remove helpers deprecated in v1.1.0 only in a major release, with a migration guide and the 1.x docs retained.
+- Possible extensions include a 7-DOF arm lesson and an appendix A3 nearest-neighbour explorer; neither is part of the released course.
+
+Follow [releases](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases) for shipped versions and [Ideas](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/ideas) for proposals.

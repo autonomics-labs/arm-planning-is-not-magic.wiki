@@ -1,33 +1,43 @@
 # For Instructors
 
-The full instructor guide lives once on the docs site:
+**The instructor kit shipped in v1.3.0.** Start with the [Teaching Guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/) for the 4-week module, 10-week elective and assignment plans. The [instructor kit README](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.3.0/instructor/README.md) is the source for setup and grading commands.
 
-👉 **[Teaching with Arm Planning Is Not Magic (Teaching Guide)](https://autonomics-labs.github.io/arm-planning-is-not-magic/teaching_guide/)**
-*(also in the repo at [`docs/teaching_guide.md`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/docs/teaching_guide.md))*
+## Pin the class to one release
 
----
+Use `instructor/classroom.sh template v1.3.0 my-class-template` to prepare a release-pinned template, then the kit's `repos` command to provision student repositories from a roster. Review its dry run before applying it.
 
-## What is already ready to use
+Keep the template and `COURSE_REF` on the same tag for the term. The [latest docs](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/) follow new releases, and `/v1/` holds the newest 1.x docs rather than a fixed patch. Use the [v1.3.0 PDF and offline site zip](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.3.0) when you need a fixed reading copy. Released docs pin source and Colab links to their tag; the shared `/lite/` browser app is not version-pinned.
 
-- **Ready-made syllabi:** A **4-week intensive module** and a **10-week elective** with week-by-week readings, labs, demos, and assignments in the [Teaching Guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/teaching_guide/).
-- **Lecture & lab material:**
-  - Interactive browser widgets on the [docs site](https://autonomics-labs.github.io/arm-planning-is-not-magic/) (chapters 01–06 and 08) work well on a lecture projector with no install.
-  - 3–6 *"Check your understanding"* questions with hidden answers at the end of each chapter work as warm-up or clicker questions.
-  - *"Break it"* callouts in every chapter provide deterministic prediction experiments for labs.
-  - Auto-checked exercises (`python -m exercises check NN`) and three challenges (`python -m exercises challenge`).
-- **Lab setup routes:** Run locally via `pip install -e ".[all,notebooks]"`, in [Docker](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/docker/README.md) (see [Troubleshooting](Troubleshooting#2-meshcat-viewer-and-port-issues) for Meshcat port `7001`), or zero-install via Google Colab badges.
-- **Public solutions & grading:** `exercises/solutions/` is intentionally public for self-learners. The [Teaching Guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/teaching_guide/#suggested-graded-assignments) outlines how to weight auto-checked completion lightly (~20%) and grade prediction journals, oral checks, challenges, and final projects instead. (Tip: grade with `python -m exercises check NN`, or require `failures="0"` **and** `skipped="0"` with pytest JUnit XML so untouched stubs do not pass.)
+## Material ready for class
 
-## Coming in v1.3: The Instructor Kit (`instructor/`)
+- **Widgets and quizzes:** the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map) links the chapters and notebooks, including the Jacobian ellipse and controller simulator. Use the "Break it" predictions before running experiments.
+- **Slides and handouts:** `tools/teaching_materials.py` generates draft Marp decks with speaker notes and live widgets in HTML, plus printable two-page A4 lab handouts.
+- **Exercises and challenges:** `python -m exercises check NN` gives feedback; `python -m exercises challenge` scores three scene variants against par. Pick fresh `--scene-seed` values for a class challenge and use the same Linux scoring environment for everyone.
+- **Final project:** the optional [capstone](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/) joins IK, collision checking, planning, timing and tracked execution in a cup transfer. The no-spill badge adds a constrained-motion goal; [chapter 11](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/) supplies the optional background.
 
-Because GitHub Classroom closed in August 2026, **v1.3** adds a self-contained `instructor/` kit (see the [Roadmap](Roadmap)):
-- **Plain-GitHub class setup (`instructor/classroom.sh`):** Create a class template pinned to a release tag, provision one private repo per student from a roster CSV, give per-push feedback via Actions, and collect submissions at the deadline using GitHub's run timestamps.
-- **Batch grader (`tools/grade_class.py`):** Evaluates student `exercises/chNN_*.py` files inside a clean, sandboxed copy of the course (`grades.csv` + Markdown table), flagging copied/imported reference solutions without relying on student-editable workflows.
-- **Lecture slides & printable handouts (`tools/teaching_materials.py`):** Generates draft Marp slide decks (with live interactive widgets in HTML export) and 2-page A4 lab handouts with prediction tables and ruled quiz space (no answers printed).
-- **Variant challenge scenes (`--scene-seed`):** Generate grading-time scene variations so memorized paths cannot bypass planning.
+## Feedback and deadline grading
+
+The template installs `instructor/exercise-checks.yml` for feedback on each push. Students can edit their repositories, so those workflow results are feedback rather than the final grade.
+
+`instructor/classroom.sh collect` selects each student's last push before the deadline using GitHub's feedback-run timestamps. If no run exists, it falls back to commit dates and records that limitation. It grades against a fresh copy of the course at `COURSE_REF`, producing `grades.csv` and `grades.md`.
+
+**Collection grades in a Docker sandbox and refuses to run without `SANDBOX_IMAGE`.** Build the course image as the kit describes. The shared `tools/sandbox.py` gives each student a container with no network, a read-only system/course/submission, temporary writable space and resource/time limits. Each chapter is checked in a fresh copy. The explicit `--unsafe-host` escape runs submitted code on your machine and is only for code you trust. Running `tools/grade_class.py` directly does not itself create a container.
+
+Full points require all checks to pass; untouched stubs and failures get 0. A pytest exit code alone is insufficient because waiting stubs are skipped. Copied/imported-reference and checker-access flags prompt an oral check. The checks run in the same process as the student's code, so the grader is not a proof of understanding or tamper-proof assessment.
+
+The [Teaching Guide's grading plan](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/#suggested-graded-assignments) weights auto-checked completion at about 20 %, with prediction journals, challenges and a final project assessing understanding.
+
+## Choose a lab route
+
+- **Browser beta:** notebooks 01–07 and 10 run through **Run in your browser** buttons at the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map), using the shared `/lite/` app without accounts. Allow about 55 MB for the first visit and have students download their work. The disclosed `toppra_lite` timing fallback does not support notebook 08's solver internals or notebook 09's Ruckig.
+- **Colab:** all ten notebooks have badges in the course map; use it for 08–09 when local installation is unavailable.
+- **Local:** follow [00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/) with `pip install -e ".[all,notebooks]"`. Mac/ARM learners need a compiler and TOPP-RA 0.6.3 until compatible newer wheels exist.
+- **Docker:** use the [Docker guide](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.3.0/docker/README.md), including for macOS below 15. Meshcat's host port is 7001; see [Troubleshooting](Troubleshooting#2-meshcat-viewer-and-port-issues).
+
+## Coming in v1.4
+
+Per-class **exercise check variants**, a progress command and the chapter 07/09 comparison widgets are being staged. They are not available in v1.3.0. Challenge scene variants already exist; see the [Roadmap](Roadmap).
 
 ## Share how your class went
 
-- Questions about running a course or a chapter: **[Discussions → Lessons](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/lessons)**
-- Share your syllabus, adapted assignments, or class leaderboard ideas: **[Discussions → Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell)**
-- How to cite the course in slides or handouts: [`CITATION.cff`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/CITATION.cff) and [Teaching Guide — How to cite](https://autonomics-labs.github.io/arm-planning-is-not-magic/teaching_guide/#how-to-cite)
+Ask in [Lessons](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/lessons), share adaptations in [Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell), and use the [citation guidance](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/#how-to-cite) in slides and handouts.
