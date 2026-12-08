@@ -44,10 +44,10 @@ Releases travel inside pull requests—CI never pushes directly to `master`:
 
 1. **Changelog & PR box:** Every PR adds a bullet under `## [Unreleased]` in `CHANGELOG.md` and ticks one box under **Release** in the PR description (`none`, `patch`, `minor`, or `major`).
 2. **Version bump (for release PRs):** Running `python .github/scripts/release.py bump <patch|minor|major>` updates `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` together. The `release-check` CI job verifies that the PR box, versions, and changelog agree.
-3. **Automatic tag & GitHub Release:** After the PR merges and CI passes on `master`, the Post-Merge workflow creates the `vX.Y.Z` tag and publishes the GitHub Release (sdist, wheel, release notes, and, since v1.3.0, a course PDF and offline site zip).
+3. **Automatic tag & GitHub Release:** After the PR merges and CI passes on `master`, the Post-Merge workflow creates the `vX.Y.Z` tag and publishes the GitHub Release (sdist, wheel, release notes, a course PDF and, from v1.5.0, the lab handouts; v1.3.0–v1.4.x also had an offline site zip).
 
 Full details: [`CONTRIBUTING.md` — Changelog and Releases](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/CONTRIBUTING.md#changelog-and-releases).
 
 ## Preview the docs
 
-The docs have used **Zensical** since v1.2.1 (with the modern theme since v1.4.0). Follow CONTRIBUTING for site preparation and `zensical serve`; maintainer routines live in [`MAINTAINING.md`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/MAINTAINING.md). The main course remains chapters 00–10. See the [Roadmap](Roadmap) for shipped releases and upcoming v2.0 plans.
+The docs have used **Zensical** since v1.2.1 (with the modern theme since v1.4.0). Follow CONTRIBUTING for site preparation and `zensical serve`; maintainer routines live in [`MAINTAINING.md`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/MAINTAINING.md). The main path is chapters 00–10 and 12. See the [Roadmap](Roadmap) for shipped releases and what's next.

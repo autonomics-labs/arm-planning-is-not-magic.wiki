@@ -1,6 +1,6 @@
 # Challenge Leaderboard
 
-**Multi-seed scoring shipped in v1.2.0; sandboxed maintainer verification shipped in v1.2.2; hidden scoring seeds shipped in v1.4.0.** The current course release is v1.4.0. Check [Discussions → Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell) for a monthly thread; this wiki is the guide, and the place where each month's final tables are kept.
+**Multi-seed scoring shipped in v1.2.0; sandboxed maintainer verification shipped in v1.2.2; hidden scoring seeds shipped in v1.4.0.** The current course release is v2.0.0. Check [Discussions → Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell) for a monthly thread; this wiki is the guide, and the place where each month's final tables are kept.
 
 ## Practise locally
 
@@ -20,7 +20,7 @@ The three challenges (lower wins):
 
 Default scoring uses scene seeds **1, 2 and 3**. The score is the median, and an entry that fails any variant is invalid. Compare entry and par in the same environment: macOS BLAS rounding can differ by a few checks. Public verification uses Linux.
 
-Full rules are on the [Exercises page](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/) and in [`exercises/challenges.py`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.4.0/exercises/challenges.py).
+Full rules are on the [Exercises page](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/) and in [`exercises/challenges.py`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.0.0/exercises/challenges.py).
 
 ## Submit and verify
 

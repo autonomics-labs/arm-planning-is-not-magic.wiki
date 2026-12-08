@@ -1,6 +1,13 @@
 # Roadmap
 
-**Current release: [v1.5.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.5.0).** Chapters **00–10 and 12 (~7 hours)** are the main path, [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/) being its last chapter; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional. For returning readers, see [What's new since v1.0](Whats-new-since-v1.0).
+**Current release: [v2.0.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v2.0.0).** Chapters **00–10 and 12 (~7 hours)** are the main path, [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/) being its last chapter; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional. For returning readers, see [What's new since v1.0](Whats-new-since-v1.0).
+
+## Released: v2.0.0 — The viser 3D viewer
+
+- **Meshcat is replaced by [viser](https://github.com/viser-project/viser):** the `[viser]` extra (in `[all]`) replaces `[meshcat]`, and `visualization.viser_visualizer.ViserVisualizer` replaces `MeshcatVisualizer`, with the same methods. The viewer runs inside the demo's process at `http://localhost:8080`, on this machine only unless `VISER_HOST` says otherwise; Docker publishes it on `127.0.0.1:8080` (it was 7000, and 7001 in Docker). It shows the tool's frame and its distance from the goal.
+- **Renamed demos:** `03_ik_goal_meshcat.py` and `05_planners_meshcat.py` are now `03_ik_goal_3d.py` and `05_planners_3d.py`.
+- **Removed:** the names deprecated since 1.1.0 (listed in the [CHANGELOG](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.0.0/CHANGELOG.md)). The chapters, notebooks, exercises, checks and challenges are unchanged.
+- **Docs:** `/v2/` holds the newest 2.x release and is what `/latest/` opens; `/v1/` keeps the newest 1.x docs. A class pins the newest `v2.0.x`.
 
 ## Released: v1.5.0 — To a production robot, and your own arm
 
@@ -56,9 +63,8 @@ The docs now build with **Zensical**. This release keeps the familiar light/dark
 
 ## What's next
 
-- **Persona testing:** simulated-persona usability, accessibility, and multi-platform testing across the live v1.4 site, repository, wiki, and companion videos.
+- **Persona testing:** simulated-persona usability, accessibility, and multi-platform testing across the live site, repository, wiki, and companion videos.
 - **Launch:** public course launch and community announcement once live post-release verification settles.
-- **v2.0 (targeted for Q2 2027):** remove helpers deprecated in v1.1.0 only in a major release, with a migration guide and the 1.x docs retained (`/v1/` alongside `/v2/`).
 - **Optional extras:** possible future additions such as a 7-DOF arm lesson or an appendix A3 nearest-neighbour explorer (neither is part of the released course).
 
 Follow [releases](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases) for shipped versions and [Ideas](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/ideas) for proposals.

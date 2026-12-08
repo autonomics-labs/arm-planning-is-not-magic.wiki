@@ -2,7 +2,7 @@
 
 Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https://github.com/autonomics-labs/arm-planning-is-not-magic)**.
 
-> **Current release: v1.5.0.** Read the chapters, notebooks, figures, widgets, glossary and teaching guide on the **[course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. This wiki holds practical help and community guides that point back to that material. Returning from an earlier version? See [What's new since v1.0](Whats-new-since-v1.0).
+> **Current release: v2.0.0.** Read the chapters, notebooks, figures, widgets, glossary and teaching guide on the **[course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. This wiki holds practical help and community guides that point back to that material. Returning from an earlier version? See [What's new since v1.0](Whats-new-since-v1.0).
 
 ## Start here
 
@@ -19,14 +19,16 @@ Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https:
 
 **v1.5.0** ends the main path with [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/), *From this course to a production robot*: where each piece you wrote lives in MoveIt 2, ros2_control and an industrial controller, and demo 00's plan traced to the controller's input. It takes in the MoveIt 2 bridge (appendix A4). The main path is now chapters 00–10 and 12, about 7 hours. v1.5.0 also adds the SO-101 desktop arm, with numerical IK, and makes the course smaller to maintain; see the [Roadmap](Roadmap).
 
+**v2.0.0** replaces the Meshcat 3D viewer with [viser](https://github.com/viser-project/viser): install it with the `[viser]` extra (`[all]` includes it), and open `http://localhost:8080`, which the demos print. The viewer listens on this machine only unless `VISER_HOST` says otherwise, and Docker publishes it on `127.0.0.1:8080`. Demos 03 and 05's 3D versions are now `03_ik_goal_3d.py` and `05_planners_3d.py`, and the names deprecated since 1.1.0 are removed. The chapters, notebooks, exercises, checks and challenges are unchanged. The docs for 2.x are at `/v2/` (what `/latest/` opens), and `/v1/` keeps the newest 1.x docs.
+
 ## Wiki pages
 
 | Page | What's inside |
 |---|---|
-| **[What's new since v1.0](Whats-new-since-v1.0)** | Version-by-version catch-up from v1.1 through v1.4 for returning learners |
+| **[What's new since v1.0](Whats-new-since-v1.0)** | Version-by-version catch-up from v1.1 through v2.0 for returning learners |
 | **[FAQ](FAQ)** | Prerequisites, browser notebooks, versioned docs, progress view, platforms, public solutions and privacy |
-| **[Troubleshooting](Troubleshooting)** | Install fixes, TOPP-RA on Mac/ARM, browser notebooks, Meshcat and sandbox setup |
-| **[Roadmap](Roadmap)** | Released v1.2.0–v1.4.0 work and what's next (persona testing, launch, v2.0 in Q2 2027) |
+| **[Troubleshooting](Troubleshooting)** | Install fixes, TOPP-RA on Mac/ARM, browser notebooks, the 3D viewer (viser) and sandbox setup |
+| **[Roadmap](Roadmap)** | Released v1.2.0–v2.0.0 work and what's next |
 | **[For instructors](For-instructors)** | Teaching guide, release-pinned classes, class variants, sandboxed grading, slides and handouts |
 | **[Contributing paths](Contributing-paths)** | Teaching fixes, issues, new material and the release workflow |
 | **[Challenge leaderboard](Challenge-leaderboard)** | Public practice, submissions, and each month's entries re-scored by hand in the sandbox |
@@ -34,7 +36,7 @@ Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https:
 ## Key links
 
 - **Course:** [latest released docs](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/), [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map), [glossary](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/glossary/), [privacy](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/privacy/)
-- **Downloads:** [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0), including the course PDF (and, up to v1.4.x, an offline site zip; from v1.5.0, the lab handouts).
+- **Downloads:** [v2.0.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v2.0.0), with the course PDF and the lab handouts (releases up to v1.4.x also had an offline site zip).
 - **Repository:** [course source](https://github.com/autonomics-labs/arm-planning-is-not-magic) and [videos source](https://github.com/autonomics-labs/arm-planning-videos)
 - **Discussions:** [Lessons](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/lessons), [Q&A](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/q-a), [Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell), [Ideas](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/ideas)
 - **Bugs and lesson feedback:** [open an issue](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/new/choose)

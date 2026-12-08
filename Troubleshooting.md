@@ -1,6 +1,6 @@
 # Troubleshooting
 
-For standard setup instructions, start with **[00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/)** on the docs site. This page covers OS-specific install notes, Meshcat, OMPL, and common errors.
+For standard setup instructions, start with **[00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/)** on the docs site. This page covers OS-specific install notes, the 3D viewer (viser), OMPL, and common errors.
 
 ---
 
@@ -29,7 +29,7 @@ For standard setup instructions, start with **[00 Setup](https://autonomics-labs
 - **Recommended workaround:** Use **Docker** (see below).
 - **No-Docker partial install:** You can still run kinematics, collision checking, from-scratch NumPy planners (`planners/scratch.py`), smoothing, TOPP-RA, Ruckig, and the non-OMPL tests without OMPL:
   ```bash
-  pip install -e ".[meshcat,test]"
+  pip install -e ".[viser,test]"
   pytest tests/ -m "not ompl"
   ```
 - **Last resort:** Build OMPL from source with `-DOMPL_BUILD_PYBINDINGS=ON` ([OMPL installation guide](https://ompl.kavrakilab.org/installation.html)).
@@ -68,20 +68,22 @@ make shell   # or: docker compose exec arm-planning bash
 ### Google Colab
 - Open any notebook via its **Open in Colab** badge in the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map).
 - The first code cell detects Colab and installs the course automatically. In released docs, Colab links and install cells are pinned to that release tag. Allow the install cell to finish before running the rest.
-- **Note:** The 3D Meshcat demos (`demos/00_start_here.py`, `demos/03_ik_goal_meshcat.py`, `demos/05_planners_meshcat.py`) are built for local installs; run them with `--headless` if you want terminal-only output without a browser viewer.
+- **Note:** The 3D viewer demos (`demos/00_start_here.py`, `demos/03_ik_goal_3d.py`, `demos/05_planners_3d.py`) are built for local installs; run them with `--headless` if you want terminal-only output without a browser viewer.
 
 ---
 
-## 2. Meshcat viewer and port issues
+## 2. 3D viewer (viser) and port issues
 
-- **Which URL to open:** Meshcat demos (`00_start_here.py`, `03_ik_goal_meshcat.py`, `05_planners_meshcat.py`) start a local web server on port `7000` (or the next free port) and print `==> Open in browser: http://127.0.0.1:…/static/`.
-- **Meshcat inside Docker:** The container runs Meshcat on port `7000`, which [`docker/docker-compose.yml`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/docker/docker-compose.yml) maps to **port `7001`** on your host. Open **`http://127.0.0.1:7001/static/`** in your host browser—not the `7000` URL printed inside the container.
+From v2.0.0 the 3D viewer is [viser](https://github.com/viser-project/viser); Meshcat and its `[meshcat]` extra are gone. The viewer comes with the `[viser]` extra, which `[all]` includes.
+
+- **Which URL to open:** the 3D demos (`00_start_here.py`, `03_ik_goal_3d.py`, `05_planners_3d.py`) run the viewer inside the demo's own process on port `8080` and print `==> Open in browser: http://localhost:8080`. If `8080` is busy, viser takes the next free port, and the printed URL says which.
+- **Viewer inside Docker:** [`docker/docker-compose.yml`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.0.0/docker/docker-compose.yml) sets `VISER_HOST=0.0.0.0` inside the container and publishes port `8080` on your host's `127.0.0.1:8080` only. Open the URL the demo prints, **`http://localhost:8080`**. If the demo moved to another port because `8080` was busy, that port isn't published: stop whatever holds `8080` and run it again.
 - **Remote lab machine (SSH):** Forward the printed port from your local machine, then open the printed URL locally:
   ```bash
-  ssh -L 7000:localhost:7000 user@host
+  ssh -L 8080:localhost:8080 user@host
   ```
 - **JupyterHub or headless machine:** Run demos with `--headless`, or use the notebooks and the [docs site widgets](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/) instead.
-- **Shared or public Wi-Fi:** Meshcat listens on all network interfaces (`0.0.0.0`), so anyone on the same network could view the page. Run Meshcat demos on a trusted network or pass `--headless`.
+- **Shared or public Wi-Fi:** the viewer listens on `127.0.0.1` (this machine only) by default, and its page loads nothing from any other server. Set `VISER_HOST=0.0.0.0` to reach it from another machine only on a network you trust: anyone on that network could then view it.
 
 ---
 
@@ -93,7 +95,7 @@ make shell   # or: docker compose exec arm-planning bash
   ```
   If this prints `False`, make sure your virtual environment is active and re-run `pip install -e ".[all]"` (requires Linux or macOS 15+, Python 3.10–3.13).
 - **`import ompl` fails inside Docker:** Rebuild the image without cache: `cd docker && make rebuild`.
-- **`RRT*` shows `0/1` or times out in `demos/05_planners_meshcat.py --execute --headless`:** In `--headless` mode, `base_timeout` is clamped to `1.0 s` (`2.0 s` for `RRT*`), which can be tight for single-tree `RRT*`. Run without `--headless` to give it the full interactive budget.
+- **`RRT*` shows `0/1` or times out in `demos/05_planners_3d.py --execute --headless`:** In `--headless` mode, `base_timeout` is clamped to `1.0 s` (`2.0 s` for `RRT*`), which can be tight for single-tree `RRT*`. Run without `--headless` to give it the full interactive budget.
 
 ---
 

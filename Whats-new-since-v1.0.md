@@ -1,8 +1,13 @@
 # What's new since v1.0
 
-If you read the course at **v1.0.0** and are coming back, the main path (**[chapters 00–10](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map)**) is still in the same order, and from v1.5 it ends with chapter 12, and **nothing in the 1.x Python API has been removed**. Here is what changed across v1.1–v1.4 and where to jump in.
+If you read the course at **v1.0.0** and are coming back, the main path (**[chapters 00–10](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map)**) is still in the same order, and from v1.5 it ends with chapter 12. **v2.0 removed the names deprecated since 1.1.0 and replaced the Meshcat 3D viewer with viser**; the chapters, notebooks, exercises, checks and challenges are unchanged. Here is what changed across v1.1–v2.0 and where to jump in.
 
 ## Quick catch-up by version
+
+### v2.0 — The viser 3D viewer
+- **New 3D viewer:** demos 00, 03 and 05_planners_3d draw the arm in [viser](https://github.com/viser-project/viser), with the tool's frame and its distance from the goal. Install it with the `[viser]` extra (`[all]` includes it; `[meshcat]` is gone) and open `http://localhost:8080`, which the demo prints. It listens on this machine only unless `VISER_HOST` says otherwise; in Docker it is on `127.0.0.1:8080` (no longer 7001).
+- **Renamed demos:** `demos/03_ik_goal_3d.py` and `demos/05_planners_3d.py` (were `03_ik_goal_meshcat.py` and `05_planners_meshcat.py`).
+- **Removed:** `MeshcatVisualizer` (use `ViserVisualizer`, same methods) and the names deprecated in 1.1.0; the [CHANGELOG](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.0.0/CHANGELOG.md) lists them with their replacements.
 
 ### v1.5 — To a production robot
 - **Chapter 12:** [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/) maps what you built to MoveIt 2, ros2_control and an industrial controller, traces demo 00's plan to the controller's input, and says what the course simplified on purpose. It takes in appendix A4. The main path is now chapters 00–10 and 12, about 7 hours.
@@ -27,10 +32,10 @@ If you read the course at **v1.0.0** and are coming back, the main path (**[chap
 
 ### v1.1 — Tighter collision model and 2.0 deprecations
 - **Accurate UR5 capsules & finer OMPL edges:** capsules now enclose the UR5 meshes (demo 00's slab shifted 50 mm; [chapter 04](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/04_collision_checking/) numbers updated) and OMPL checks edges every `0.05` rad.
-- **2.0 deprecation warnings:** APIs slated for removal in v2.0 emit `FutureWarning` with links to [Upgrading to 2.0](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/migration-2.0/).
+- **2.0 deprecation warnings:** APIs slated for removal in v2.0 emit `FutureWarning` with links to [Upgrading to 2.0](https://autonomics-labs.github.io/arm-planning-is-not-magic/v1/migration-2.0/) (in the 1.x docs; v2.0 removed them).
 
 ## Where to pick up
 
 - **Just browsing?** Start on the [latest course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/) and try the new widgets in chapters 02, 07, 09, and 10.
-- **Returning to a local clone?** Pull, update (`pip install -e ".[all]"`), and run `python -m exercises progress` to see what's new in your checkout.
+- **Returning to a local clone?** Pull, update (`pip install -e ".[all]"`, which now installs viser), and run `python -m exercises progress` to see what's new in your checkout.
 - **Finished chapter 10?** Try [chapter 11](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/), the [capstone](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/), or the [challenges](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/#challenges-beat-par).
