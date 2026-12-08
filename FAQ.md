@@ -8,7 +8,7 @@ Start on the **[course website](https://autonomics-labs.github.io/arm-planning-i
 
 `/latest/` follows the newest release. The version selector offers the newest release of each major version, such as `/v1/`, plus `/dev/` for development. Released pages pin their GitHub links, Colab links and notebook install cells to a release tag. A major-version folder updates when another release in that major ships.
 
-The [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0) also includes a course PDF to read offline. From v1.5.0 a release carries the PDF and the lab handouts; v1.4.x and earlier also have an offline site zip (extract it, serve it with `python3 -m http.server`, and follow its `OFFLINE.txt`). The browser-notebook app at `/lite/` is shared rather than archived per release.
+The [v1.5.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.5.0) also includes the course as a PDF to read offline, and the lab handouts. From v1.5.0 a release carries those two; v1.4.x and earlier also have an offline site zip (extract it, serve it with `python3 -m http.server`, and follow its `OFFLINE.txt`). The browser-notebook app at `/lite/` is shared rather than archived per release.
 
 ## Do I need ROS, a physical robot, or a GPU?
 
@@ -50,7 +50,7 @@ Run `python -m exercises progress` in your local checkout. It inspects your file
 
 ## Why are the exercise solutions public? How should I grade a class?
 
-The [reference solutions](https://github.com/autonomics-labs/arm-planning-is-not-magic/tree/v1.4.0/exercises/solutions) help self-learners get unstuck and keep the checks verifiable. A passing exercise proves completion; weight it lightly (about 20 %) and assess predictions, explanations, oral checks and projects too.
+The [reference solutions](https://github.com/autonomics-labs/arm-planning-is-not-magic/tree/v1.5.0/exercises/solutions) help self-learners get unstuck and keep the checks verifiable. A passing exercise proves completion; weight it lightly (about 20 %) and assess predictions, explanations, oral checks and projects too.
 
 The [instructor kit](For-instructors) provides a release-pinned class template, feedback workflows, deadline collection and sandboxed grading. Since v1.4.0, per-class exercise variants (`python -m exercises check NN --class-seed N`, `tools/grade_class.py --class-seed N`, and `CLASS_SEED=N instructor/classroom.sh collect`) rotate random inputs in chapters 01, 02, 04 and 05 (`seed 0` keeps public checks unchanged; class grading needs a course tag of `1.4.0+`). Its copy flags start a conversation; they are not proof of copying.
 
@@ -60,7 +60,7 @@ There are no analytics, tracking scripts or cookies. In v1.4.0, all badges are s
 
 ## How do I cite the course?
 
-Use **Cite this repository** on the [main repository](https://github.com/autonomics-labs/arm-planning-is-not-magic), backed by [CITATION.cff](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.4.0/CITATION.cff). Course code and text are MIT licensed; bundled Universal Robots meshes are BSD-3-Clause.
+Use **Cite this repository** on the [main repository](https://github.com/autonomics-labs/arm-planning-is-not-magic), backed by [CITATION.cff](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.5.0/CITATION.cff). Course code and text are MIT licensed; bundled Universal Robots meshes are BSD-3-Clause, and the bundled SO-101 model is Apache-2.0.
 
 ## Where should I ask a question or report a mistake?
 
