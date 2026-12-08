@@ -1,8 +1,12 @@
 # What's new since v1.0
 
-If you read the course at **v1.0.0** and are coming back, the main path (**[chapters 00–10](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map)**) is still in the same order, and from v1.5 it ends with chapter 12. **v2.0 removed the names deprecated since 1.1.0 and replaced the Meshcat 3D viewer with viser**; the chapters, notebooks, exercises, checks and challenges are unchanged. Here is what changed across v1.1–v2.0 and where to jump in.
+If you read the course at **v1.0.0** and are coming back, the main path (**[chapters 00–10](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map)**) is still in the same order, and from v1.5 it ends with chapter 12. **v2.0 removed the names deprecated since 1.1.0 and replaced the Meshcat 3D viewer with viser**; the chapters, notebooks, exercises, checks and challenges are unchanged. **v2.1 adds opt-in smoothing steps** and says how far from optimal the README's RRT\* is. Here is what changed across v1.1–v2.1 and where to jump in.
 
 ## Quick catch-up by version
+
+### v2.1 — Shorter paths, honestly measured
+- **Smoothing (opt-in):** `smooth_path(..., shortcuts="points")` shortcuts between any two points on the path, and `round_corners=True` rounds corners one by one. Both are off by default, so every published number is unchanged. See [chapter 06](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/06_path_smoothing/#when-no-two-waypoints-can-see-each-other) and [why the shortest path is not the fastest](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/06_path_smoothing/#shortest-is-not-fastest).
+- **How far from optimal:** the README's RRT\* caption says it stops 50 iterations after its first path and is the best of four on one seed, not near-optimal; [chapter 05](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/05_sampling_based_planning/#8-rrt-and-asymptotic-optimality) measures this repo's and OMPL's planners against the shortest path found on demo 00.
 
 ### v2.0 — The viser 3D viewer
 - **New 3D viewer:** demos 00, 03 and 05_planners_3d draw the arm in [viser](https://github.com/viser-project/viser), with the tool's frame and its distance from the goal. Install it with the `[viser]` extra (`[all]` includes it; `[meshcat]` is gone) and open `http://localhost:8080`, which the demo prints. It listens on this machine only unless `VISER_HOST` says otherwise; in Docker it is on `127.0.0.1:8080` (no longer 7001).

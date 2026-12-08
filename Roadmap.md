@@ -1,6 +1,14 @@
 # Roadmap
 
-**Current release: [v2.0.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v2.0.0).** Chapters **00–10 and 12 (~7 hours)** are the main path, [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/) being its last chapter; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional. For returning readers, see [What's new since v1.0](Whats-new-since-v1.0).
+**Current release: [v2.1.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v2.1.0).** Chapters **00–10 and 12 (~7 hours)** are the main path, [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/) being its last chapter; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional. For returning readers, see [What's new since v1.0](Whats-new-since-v1.0).
+
+## Released: v2.1.0 — Shorter paths, honestly measured
+
+- **Point shortcuts (opt-in):** `smooth_path(..., shortcuts="points")` joins random points anywhere along the path, not only waypoints, and checks everything new 5× more finely. On the README animation's RRT\* path it drops from 6.05 to 2.88 rad; [chapter 06](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/06_path_smoothing/#when-no-two-waypoints-can-see-each-other) explains it.
+- **Per-corner rounding (opt-in):** `round_corners=True` rounds each corner on its own when the curve through all of them hits something, instead of falling back to the sharp polyline.
+- **Both are off by default,** so every published number is unchanged. Chapter 06 also shows [why the shortest path is not the fastest](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/06_path_smoothing/#shortest-is-not-fastest).
+- **An honest RRT\* caption:** the README's animation says RRT\* stops 50 iterations after its first path, that its 6.65 rad is the best of four on one seed rather than near-optimal (the shortest path found is about 1.9 rad), and that lengths are in joint space while the drawn line is the tool's path. [Chapter 05](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/05_sampling_based_planning/#8-rrt-and-asymptotic-optimality) measures how far from optimal this repo's and OMPL's planners get on demo 00.
+- **Support window:** a class pins the newest `v2.1.x`; 2.0 keeps getting fixes for six months, so a class already on it can finish its term.
 
 ## Released: v2.0.0 — The viser 3D viewer
 

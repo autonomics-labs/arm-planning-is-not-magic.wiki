@@ -77,7 +77,7 @@ make shell   # or: docker compose exec arm-planning bash
 From v2.0.0 the 3D viewer is [viser](https://github.com/viser-project/viser); Meshcat and its `[meshcat]` extra are gone. The viewer comes with the `[viser]` extra, which `[all]` includes.
 
 - **Which URL to open:** the 3D demos (`00_start_here.py`, `03_ik_goal_3d.py`, `05_planners_3d.py`) run the viewer inside the demo's own process on port `8080` and print `==> Open in browser: http://localhost:8080`. If `8080` is busy, viser takes the next free port, and the printed URL says which.
-- **Viewer inside Docker:** [`docker/docker-compose.yml`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.0.0/docker/docker-compose.yml) sets `VISER_HOST=0.0.0.0` inside the container and publishes port `8080` on your host's `127.0.0.1:8080` only. Open the URL the demo prints, **`http://localhost:8080`**. If the demo moved to another port because `8080` was busy, that port isn't published: stop whatever holds `8080` and run it again.
+- **Viewer inside Docker:** [`docker/docker-compose.yml`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.1.0/docker/docker-compose.yml) sets `VISER_HOST=0.0.0.0` inside the container and publishes port `8080` on your host's `127.0.0.1:8080` only. Open the URL the demo prints, **`http://localhost:8080`**. If the demo moved to another port because `8080` was busy, that port isn't published: stop whatever holds `8080` and run it again.
 - **Remote lab machine (SSH):** Forward the printed port from your local machine, then open the printed URL locally:
   ```bash
   ssh -L 8080:localhost:8080 user@host
