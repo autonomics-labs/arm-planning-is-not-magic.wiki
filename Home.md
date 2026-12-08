@@ -27,12 +27,12 @@ Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https:
 | **[Roadmap](Roadmap)** | Released v1.2.0–v1.4.0 work and what's next (persona testing, launch, v2.0 in Q2 2027) |
 | **[For instructors](For-instructors)** | Teaching guide, release-pinned classes, class variants, sandboxed grading, slides and handouts |
 | **[Contributing paths](Contributing-paths)** | Teaching fixes, issues, new material and the release workflow |
-| **[Challenge leaderboard](Challenge-leaderboard)** | Public practice, hidden committed scoring seeds, submissions and sandboxed verification |
+| **[Challenge leaderboard](Challenge-leaderboard)** | Public practice, submissions, and each month's entries re-scored by hand in the sandbox |
 
 ## Key links
 
 - **Course:** [latest released docs](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/), [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map), [glossary](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/glossary/), [privacy](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/privacy/)
-- **Downloads:** [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0), including the course PDF and offline site zip. Serve the extracted site with `python3 -m http.server`, as its `OFFLINE.txt` explains.
+- **Downloads:** [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0), including the course PDF (and, up to v1.4.x, an offline site zip; from v1.5.0, the lab handouts).
 - **Repository:** [course source](https://github.com/autonomics-labs/arm-planning-is-not-magic) and [videos source](https://github.com/autonomics-labs/arm-planning-videos)
 - **Discussions:** [Lessons](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/lessons), [Q&A](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/q-a), [Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell), [Ideas](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/ideas)
 - **Bugs and lesson feedback:** [open an issue](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/new/choose)

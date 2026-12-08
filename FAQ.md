@@ -8,7 +8,7 @@ Start on the **[course website](https://autonomics-labs.github.io/arm-planning-i
 
 `/latest/` follows the newest release. The version selector offers the newest release of each major version, such as `/v1/`, plus `/dev/` for development. Released pages pin their GitHub links, Colab links and notebook install cells to a release tag. A major-version folder updates when another release in that major ships.
 
-The [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0) also includes a course PDF and an offline site zip. Extract the zip and serve it with `python3 -m http.server`; follow `OFFLINE.txt`. The browser-notebook app at `/lite/` is shared rather than archived per release.
+The [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0) also includes a course PDF to read offline. From v1.5.0 a release carries the PDF and the lab handouts; v1.4.x and earlier also have an offline site zip (extract it, serve it with `python3 -m http.server`, and follow its `OFFLINE.txt`). The browser-notebook app at `/lite/` is shared rather than archived per release.
 
 ## Do I need ROS, a physical robot, or a GPU?
 
