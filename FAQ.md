@@ -2,7 +2,7 @@
 
 ## Where should I read the course?
 
-Start on the **[course website](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. It contains chapters 00–10, optional chapter 11, the capstone and appendices, executed notebooks, interactive widgets, the [exercises guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/), [glossary](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/glossary/) and [teaching guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/). The current release is v1.4.0 (using Zensical's modern appearance, tested to WCAG 2.2 AA in light and dark). Returning from an earlier release? See [What's new since v1.0](Whats-new-since-v1.0).
+Start on the **[course website](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. It contains the main path (chapters 00–10 and 12), optional chapter 11, the capstone and appendices, executed notebooks, interactive widgets, the [exercises guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/), [glossary](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/glossary/) and [teaching guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/). The current release is v1.4.0 (using Zensical's modern appearance, tested to WCAG 2.2 AA in light and dark). Returning from an earlier release? See [What's new since v1.0](Whats-new-since-v1.0).
 
 ## How do the docs versions and downloads work?
 
@@ -12,7 +12,7 @@ The [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magi
 
 ## Do I need ROS, a physical robot, or a GPU?
 
-No. The full course runs on a regular laptop CPU with Python 3.10–3.13. No ROS, Gazebo, MoveIt or hardware is required. The optional [MoveIt 2 bridge](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A4_moveit_bridge/) is available when you want to connect those concepts afterwards.
+No. The full course runs on a regular laptop CPU with Python 3.10–3.13. No ROS, Gazebo, MoveIt or hardware is required. [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/), the last chapter, maps those concepts to MoveIt 2, ros2_control and a real robot's controller, without needing any of them.
 
 ## Can I try the course without installing anything locally?
 

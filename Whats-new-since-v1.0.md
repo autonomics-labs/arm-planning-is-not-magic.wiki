@@ -1,8 +1,12 @@
 # What's new since v1.0
 
-If you read the course at **v1.0.0** and are coming back, the main path (**[chapters 00–10](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map)**) is still in the same order and **nothing in the 1.x Python API has been removed**. Here is what changed across v1.1–v1.4 and where to jump in.
+If you read the course at **v1.0.0** and are coming back, the main path (**[chapters 00–10](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map)**) is still in the same order, and from v1.5 it ends with chapter 12, and **nothing in the 1.x Python API has been removed**. Here is what changed across v1.1–v1.4 and where to jump in.
 
 ## Quick catch-up by version
+
+### v1.5 — To a production robot
+- **Chapter 12:** [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/) maps what you built to MoveIt 2, ros2_control and an industrial controller, traces demo 00's plan to the controller's input, and says what the course simplified on purpose. It takes in appendix A4. The main path is now chapters 00–10 and 12, about 7 hours.
+- **Your own arm:** the SO-101 desktop arm, with numerical IK; the closed-form solver stays for the UR arms.
 
 ### v1.4 — Timing explorers, progress view, and modern look
 - **Interactive timing widgets:** scrub one path timed three ways in [chapter 07](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/07_path_vs_trajectory/), compare Ruckig vs TOPP-RA across jerk limits in [chapter 09](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/09_ruckig_vs_toppra/) (replacing chapter 08's jerk panel), and inspect TOPP-RA's collocation grid in [appendix A2](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A2_seidel_and_linear_programming/).

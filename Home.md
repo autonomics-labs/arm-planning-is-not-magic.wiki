@@ -2,7 +2,7 @@
 
 Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https://github.com/autonomics-labs/arm-planning-is-not-magic)**.
 
-> **Current release: v1.4.0 (2026-12-08).** Read the chapters, notebooks, figures, widgets, glossary and teaching guide on the **[course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. This wiki holds practical help and community guides that point back to that material. Returning from an earlier version? See [What's new since v1.0](Whats-new-since-v1.0).
+> **Current release: v1.5.0.** Read the chapters, notebooks, figures, widgets, glossary and teaching guide on the **[course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. This wiki holds practical help and community guides that point back to that material. Returning from an earlier version? See [What's new since v1.0](Whats-new-since-v1.0).
 
 ## Start here
 
@@ -15,7 +15,9 @@ Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https:
 
 **v1.2.0–v1.3.1** added the Jacobian ellipse explorer, UR3e/UR10e models, Zensical docs, versioned docs (`/v1/`, `/latest/`, `/dev/`) with PDF and offline zip downloads, browser notebooks, optional [chapter 11](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/), the [pick-and-place capstone](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/), runnable CHOMP, the chapter 10 controller widget, and the [instructor kit](For-instructors).
 
-**v1.4.0** gives the site Zensical's modern look with self-hosted badges and zero third-party requests while reading, adds interactive timing widgets in [chapter 07](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/07_path_vs_trajectory/) (`<trajectory-scrubber>`) and [chapter 09](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/09_ruckig_vs_toppra/) (`<ruckig-vs-toppra>`, replacing chapter 08's jerk panel) plus [appendix A2](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A2_seidel_and_linear_programming/)'s LP grid view, adds `python -m exercises progress`, adds per-class check variants (`--class-seed` / `CLASS_SEED`) for instructors, moves monthly challenge scoring to hidden committed seeds, and adds `MAINTAINING.md`. Chapters 00–10 remain the main learning path; see the [Roadmap](Roadmap).
+**v1.4.0** gives the site Zensical's modern look with self-hosted badges and zero third-party requests while reading, adds interactive timing widgets in [chapter 07](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/07_path_vs_trajectory/) (`<trajectory-scrubber>`) and [chapter 09](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/09_ruckig_vs_toppra/) (`<ruckig-vs-toppra>`, replacing chapter 08's jerk panel) plus [appendix A2](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A2_seidel_and_linear_programming/)'s LP grid view, adds `python -m exercises progress`, adds per-class check variants (`--class-seed` / `CLASS_SEED`) for instructors, moves monthly challenge scoring to hidden committed seeds, and adds `MAINTAINING.md`.
+
+**v1.5.0** ends the main path with [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/), *From this course to a production robot*: where each piece you wrote lives in MoveIt 2, ros2_control and an industrial controller, and demo 00's plan traced to the controller's input. It takes in the MoveIt 2 bridge (appendix A4). The main path is now chapters 00–10 and 12, about 7 hours. v1.5.0 also adds the SO-101 desktop arm, with numerical IK, and makes the course smaller to maintain; see the [Roadmap](Roadmap).
 
 ## Wiki pages
 

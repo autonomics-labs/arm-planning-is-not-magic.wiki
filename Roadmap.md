@@ -1,6 +1,12 @@
 # Roadmap
 
-**Current release: [v1.4.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0), released 2026-12-08.** Chapters **00–10 (~6.5 hours)** remain the main path; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional. For returning readers, see [What's new since v1.0](Whats-new-since-v1.0).
+**Current release: [v1.5.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.5.0).** Chapters **00–10 and 12 (~7 hours)** are the main path, [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/) being its last chapter; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional. For returning readers, see [What's new since v1.0](Whats-new-since-v1.0).
+
+## Released: v1.5.0 — To a production robot, and your own arm
+
+- **Chapter 12, from this course to a production robot** ([read it](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/)): where each piece you wrote lives in MoveIt 2, ros2_control and an industrial controller, and what differs there. It ends the main path and takes in the MoveIt 2 bridge.
+- **The SO-101 desktop arm:** `robot_model("so101")`, a general URDF loader, numerical IK and `fit_capsules --tip`. Plans assume the gripper closed.
+- **Smaller to maintain:** challenge entries re-scored by hand, no benchmarks job, no offline site zip, the widgets listed once, and CONTRIBUTING's "What a change may touch".
 
 ## Released: v1.2.0 — Footing and bridges
 
@@ -9,7 +15,7 @@
 - **More robots:** UR3e and UR10e models alongside the UR5, selectable in demos 00 and 07.
 - **Fairer challenges:** median scores over three seeded scene variants, JSON results and a maintainer validator. See [Challenge leaderboard](Challenge-leaderboard).
 - **Trajectory export:** `derivatives=True` returns the parameterizer's own velocities and accelerations, with ROS-shaped JSON and CSV export.
-- **MoveIt 2 bridge:** the optional [appendix A4](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A4_moveit_bridge/) maps course concepts to MoveIt and exports the demo scene without requiring ROS for the course.
+- **MoveIt 2 bridge:** the optional appendix A4 (from v1.5.0, part of [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/)) maps course concepts to MoveIt and exports the demo scene without requiring ROS for the course.
 - **Docs and community:** better search, accessibility and privacy documentation, triage and mentoring guidance, and links to the narrated videos and this wiki.
 
 ## Released: v1.2.1 — Zensical
