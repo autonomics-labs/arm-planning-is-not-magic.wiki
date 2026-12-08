@@ -50,4 +50,4 @@ Full details: [`CONTRIBUTING.md` — Changelog and Releases](https://github.com/
 
 ## Preview the docs
 
-The docs have used **Zensical** since v1.2.1. Follow CONTRIBUTING for site preparation and `zensical serve`; the main course remains chapters 00–10. Browser notebooks, optional chapter 11, the capstone and the instructor kit shipped in v1.3.0. See the [Roadmap](Roadmap) before treating staged v1.4 work as available.
+The docs have used **Zensical** since v1.2.1 (with the modern theme since v1.4.0). Follow CONTRIBUTING for site preparation and `zensical serve`; maintainer routines live in [`MAINTAINING.md`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/MAINTAINING.md). The main course remains chapters 00–10. See the [Roadmap](Roadmap) for shipped releases and upcoming v2.0 plans.

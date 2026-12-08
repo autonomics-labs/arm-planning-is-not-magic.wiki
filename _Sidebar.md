@@ -1,5 +1,6 @@
 ### Wiki
 - [Home](Home)
+- [What's new since v1.0](Whats-new-since-v1.0)
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 - [Roadmap](Roadmap)
@@ -12,5 +13,5 @@
 - [Repository](https://github.com/autonomics-labs/arm-planning-is-not-magic)
 - [Discussions](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions)
 - [Issues](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues)
-- [Course videos (8 narrated videos live)](https://autonomics-labs.github.io/arm-planning-videos/)
+- [Course videos](https://autonomics-labs.github.io/arm-planning-videos/)
 - [Videos repository](https://github.com/autonomics-labs/arm-planning-videos)

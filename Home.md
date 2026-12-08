@@ -2,36 +2,37 @@
 
 Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https://github.com/autonomics-labs/arm-planning-is-not-magic)**.
 
-> **Current release: v1.3.0 (2026-12-07).** Read the chapters, notebooks, figures, widgets, glossary and teaching guide on the **[course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. This wiki holds practical help and community guides that point back to that material.
+> **Current release: v1.4.0 (2026-12-08).** Read the chapters, notebooks, figures, widgets, glossary and teaching guide on the **[course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. This wiki holds practical help and community guides that point back to that material. Returning from an earlier version? See [What's new since v1.0](Whats-new-since-v1.0).
 
 ## Start here
 
-- **Read and explore:** start with [chapter 01](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/01_configuration_space/) and its live configuration-space widget.
+- **Read and explore:** start with [chapter 01](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/01_configuration_space/) and its live configuration-space widget. Interactive widgets cover chapters 01–10 and appendix A2.
 - **Run Python without an install:** use the **Run in your browser (beta)** buttons in the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map). The shared JupyterLite app at `/lite/` runs notebooks 01–07 and 10 without an account. Notebooks 08 and 09 need Colab or a local install.
-- **Install the full course:** follow [00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/). On macOS and ARM Linux, install a C compiler for TOPP-RA; see [Troubleshooting](Troubleshooting).
-- **Watch:** [8 narrated videos with captions and transcripts](https://autonomics-labs.github.io/arm-planning-videos/) cover chapters 00–06 and 08. Chapters 07, 09, 10 and 11, plus the capstone, have no video yet.
+- **Install the full course & track progress:** follow [00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/) and run `python -m exercises progress` to see chapter checks, challenge scores vs par, and capstone status. On macOS and ARM Linux, install a C compiler for TOPP-RA; see [Troubleshooting](Troubleshooting).
+- **Watch:** [narrated companion videos with captions and transcripts](https://autonomics-labs.github.io/arm-planning-videos/) cover course demos and interactive widgets.
 
-## What shipped today
+## Recent releases
 
-**v1.2.0** added the Jacobian ellipse explorer, UR3e/UR10e models, multi-seed challenge scoring, trajectory export and the MoveIt 2 bridge. **v1.2.1** moved the docs to Zensical. **v1.2.2** sandboxed leaderboard re-scoring and separated the advisory macOS CI workflow from release CI.
+**v1.2.0–v1.3.1** added the Jacobian ellipse explorer, UR3e/UR10e models, Zensical docs, versioned docs (`/v1/`, `/latest/`, `/dev/`) with PDF and offline zip downloads, browser notebooks, optional [chapter 11](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/), the [pick-and-place capstone](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/), runnable CHOMP, the chapter 10 controller widget, and the [instructor kit](For-instructors).
 
-**v1.3.0** adds versioned docs and PDF/offline-site downloads, browser notebooks, optional [chapter 11](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/), the [pick-and-place capstone](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/), a runnable CHOMP optimizer, the chapter 10 controller widget, and an [instructor kit with sandboxed grading](For-instructors). Chapters 00–10 remain the main learning path. **v1.4 is coming**; see the [Roadmap](Roadmap).
+**v1.4.0** gives the site Zensical's modern look with self-hosted badges and zero third-party requests while reading, adds interactive timing widgets in [chapter 07](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/07_path_vs_trajectory/) (`<trajectory-scrubber>`) and [chapter 09](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/09_ruckig_vs_toppra/) (`<ruckig-vs-toppra>`, replacing chapter 08's jerk panel) plus [appendix A2](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A2_seidel_and_linear_programming/)'s LP grid view, adds `python -m exercises progress`, adds per-class check variants (`--class-seed` / `CLASS_SEED`) for instructors, moves monthly challenge scoring to hidden committed seeds, and adds `MAINTAINING.md`. Chapters 00–10 remain the main learning path; see the [Roadmap](Roadmap).
 
 ## Wiki pages
 
 | Page | What's inside |
 |---|---|
-| **[FAQ](FAQ)** | Prerequisites, browser notebooks, versioned docs, platforms, public solutions and citations |
+| **[What's new since v1.0](Whats-new-since-v1.0)** | Version-by-version catch-up from v1.1 through v1.4 for returning learners |
+| **[FAQ](FAQ)** | Prerequisites, browser notebooks, versioned docs, progress view, platforms, public solutions and privacy |
 | **[Troubleshooting](Troubleshooting)** | Install fixes, TOPP-RA on Mac/ARM, browser notebooks, Meshcat and sandbox setup |
-| **[Roadmap](Roadmap)** | Released v1.2.0–v1.3.0 work and what is coming in v1.4 |
-| **[For instructors](For-instructors)** | Teaching guide, release-pinned classes, sandboxed grading, slides and handouts |
+| **[Roadmap](Roadmap)** | Released v1.2.0–v1.4.0 work and what's next (persona testing, launch, v2.0 in Q2 2027) |
+| **[For instructors](For-instructors)** | Teaching guide, release-pinned classes, class variants, sandboxed grading, slides and handouts |
 | **[Contributing paths](Contributing-paths)** | Teaching fixes, issues, new material and the release workflow |
-| **[Challenge leaderboard](Challenge-leaderboard)** | Multi-seed scoring, submissions and sandboxed verification |
+| **[Challenge leaderboard](Challenge-leaderboard)** | Public practice, hidden committed scoring seeds, submissions and sandboxed verification |
 
 ## Key links
 
 - **Course:** [latest released docs](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/), [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map), [glossary](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/glossary/), [privacy](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/privacy/)
-- **Downloads:** [v1.3.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.3.0), including the course PDF and offline site zip. Serve the extracted site with `python3 -m http.server`, as its `OFFLINE.txt` explains.
+- **Downloads:** [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0), including the course PDF and offline site zip. Serve the extracted site with `python3 -m http.server`, as its `OFFLINE.txt` explains.
 - **Repository:** [course source](https://github.com/autonomics-labs/arm-planning-is-not-magic) and [videos source](https://github.com/autonomics-labs/arm-planning-videos)
 - **Discussions:** [Lessons](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/lessons), [Q&A](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/q-a), [Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell), [Ideas](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/ideas)
 - **Bugs and lesson feedback:** [open an issue](https://github.com/autonomics-labs/arm-planning-is-not-magic/issues/new/choose)

@@ -2,13 +2,13 @@
 
 ## Where should I read the course?
 
-Start on the **[course website](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. It contains chapters 00–10, optional chapter 11, the capstone and appendices, executed notebooks, interactive widgets, the [exercises guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/), [glossary](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/glossary/) and [teaching guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/). The current release is v1.3.0.
+Start on the **[course website](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. It contains chapters 00–10, optional chapter 11, the capstone and appendices, executed notebooks, interactive widgets, the [exercises guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/), [glossary](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/glossary/) and [teaching guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/). The current release is v1.4.0 (using Zensical's modern appearance, tested to WCAG 2.2 AA in light and dark). Returning from an earlier release? See [What's new since v1.0](Whats-new-since-v1.0).
 
 ## How do the docs versions and downloads work?
 
 `/latest/` follows the newest release. The version selector offers the newest release of each major version, such as `/v1/`, plus `/dev/` for development. Released pages pin their GitHub links, Colab links and notebook install cells to a release tag. A major-version folder updates when another release in that major ships.
 
-The [v1.3.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.3.0) also includes a course PDF and an offline site zip. Extract the zip and serve it with `python3 -m http.server`; follow `OFFLINE.txt`. The browser-notebook app at `/lite/` is shared rather than archived per release.
+The [v1.4.0 release](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0) also includes a course PDF and an offline site zip. Extract the zip and serve it with `python3 -m http.server`; follow `OFFLINE.txt`. The browser-notebook app at `/lite/` is shared rather than archived per release.
 
 ## Do I need ROS, a physical robot, or a GPU?
 
@@ -18,7 +18,7 @@ No. The full course runs on a regular laptop CPU with Python 3.10–3.13. No ROS
 
 Yes:
 
-1. **Read and explore:** live widgets run in chapters 01–06, 08 and 10 on the [docs site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/).
+1. **Read and explore:** live widgets run in chapters 01–10 and appendix A2 on the [docs site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/).
 2. **Run Python in the browser:** use a **Run in your browser (beta)** button in the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map). JupyterLite at `/lite/` runs notebooks **01–07 and 10**, with no account. Python and packages come from the course site; the first visit downloads about 55 MB. Edits stay in browser storage, so download work you want to keep.
 3. **Use Colab:** every notebook has an **Open in Colab** button. A Google account is required.
 
@@ -44,19 +44,23 @@ See [Troubleshooting](Troubleshooting) for compiler setup and alternatives. The 
 
 Try optional [chapter 11](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/) for Cartesian and constrained motion, [appendix A1](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/A1_ceres_and_trajectory_optimization/) for CHOMP, or the 2–3 hour [cup pick-and-place capstone](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/). Run `python -m exercises capstone` to check your work, with an optional no-spill badge.
 
+## How do I check my progress across the course?
+
+Run `python -m exercises progress` in your local checkout. It inspects your files and prints every chapter's check status, your challenge scores against par, the capstone helpers, and your next chapter without storing any state.
+
 ## Why are the exercise solutions public? How should I grade a class?
 
-The [reference solutions](https://github.com/autonomics-labs/arm-planning-is-not-magic/tree/v1.3.0/exercises/solutions) help self-learners get unstuck and keep the checks verifiable. A passing exercise proves completion; weight it lightly (about 20 %) and assess predictions, explanations, oral checks and projects too.
+The [reference solutions](https://github.com/autonomics-labs/arm-planning-is-not-magic/tree/v1.4.0/exercises/solutions) help self-learners get unstuck and keep the checks verifiable. A passing exercise proves completion; weight it lightly (about 20 %) and assess predictions, explanations, oral checks and projects too.
 
-The released [instructor kit](For-instructors) provides a release-pinned class template, feedback workflows, deadline collection and sandboxed grading. Its flags start a conversation; they are not proof of copying. Per-class exercise variants are **coming in v1.4**.
+The [instructor kit](For-instructors) provides a release-pinned class template, feedback workflows, deadline collection and sandboxed grading. Since v1.4.0, per-class exercise variants (`python -m exercises check NN --class-seed N`, `tools/grade_class.py --class-seed N`, and `CLASS_SEED=N instructor/classroom.sh collect`) rotate random inputs in chapters 01, 02, 04 and 05 (`seed 0` keeps public checks unchanged; class grading needs a course tag of `1.4.0+`). Its copy flags start a conversation; they are not proof of copying.
 
 ## Does the course collect analytics or telemetry?
 
-There are no analytics, tracking scripts or cookies. The browser notebooks fetch their runtime and packages from the course site. Some docs badges/images and repository statistics contact GitHub or badge servers, and Colab uses Google's service. See the [privacy page](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/privacy/) for the exact boundaries.
+There are no analytics, tracking scripts or cookies. In v1.4.0, all badges are self-hosted and the header no longer queries GitHub's API, so reading the docs site makes **zero third-party requests**; the browser notebooks also fetch their runtime and packages from the course site. Opening **Open in Colab** leaves the site for Google's service. See the [privacy page](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/privacy/) for the exact boundaries.
 
 ## How do I cite the course?
 
-Use **Cite this repository** on the [main repository](https://github.com/autonomics-labs/arm-planning-is-not-magic), backed by [CITATION.cff](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.3.0/CITATION.cff). Course code and text are MIT licensed; bundled Universal Robots meshes are BSD-3-Clause.
+Use **Cite this repository** on the [main repository](https://github.com/autonomics-labs/arm-planning-is-not-magic), backed by [CITATION.cff](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.4.0/CITATION.cff). Course code and text are MIT licensed; bundled Universal Robots meshes are BSD-3-Clause.
 
 ## Where should I ask a question or report a mistake?
 

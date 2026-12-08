@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current release: [v1.3.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.3.0), released 2026-12-07.** Chapters **00–10 (~6.5 hours)** remain the main path; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional.
+**Current release: [v1.4.0](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0), released 2026-12-08.** Chapters **00–10 (~6.5 hours)** remain the main path; allow extra time for exercises and notebooks. Chapter 11, the capstone and the appendices are optional. For returning readers, see [What's new since v1.0](Whats-new-since-v1.0).
 
 ## Released: v1.2.0 — Footing and bridges
 
@@ -33,20 +33,26 @@ The docs now build with **Zensical**. This release keeps the familiar light/dark
 - **Instructor kit:** release-pinned class templates, per-push feedback, deadline collection, sandboxed grading, Marp slides and printable A4 handouts. See [For instructors](For-instructors).
 - **Mac/ARM coverage:** CI builds TOPP-RA 0.6.3 from source on macOS and Linux ARM, matching what learners can install until newer wheels exist. See [Troubleshooting](Troubleshooting).
 
-## Coming: v1.4 — More ways to inspect and practise
+## Released: v1.3.1 — Deep links, root 404, and tag-triggered Pages
 
-These changes are being staged and are **not in v1.3.0**:
+- **Stable deep links:** `/latest/<page>/` and old unversioned `/<page>/` URLs redirect to `/v1/<page>/` (preserving queries and anchors), missing paths show the styled course `404.html`, release PDF links point to `/v1/`, offline zip navigation fixes, and Pages rebuilds automatically after a release is tagged.
 
-- a trajectory scrubber in chapter 07 comparing one smooth curve, stops at waypoints and uniform scaling;
-- a chapter 09 Ruckig/TOPP-RA comparison with a jerk-limit slider and experiment presets;
-- a grid view for appendix A2 and a progress command covering exercises, challenges and the capstone;
-- per-class exercise variants for instructors, alongside the existing challenge scene seeds;
-- a fairer monthly leaderboard: scoring seeds kept secret until the month closes, committed to by their SHA-256 when it opens, so an entry tuned to the practice seeds can't win;
-- Zensical's modern appearance.
+## Released: v1.4.0 — Timing explorers, progress view, and modern look
 
-## Later: v2.0 and optional extras
+- **Chapter 07 trajectory scrubber:** `<trajectory-scrubber>` plays one path timed three ways (one smooth TOPP-RA curve at `2.20 s`, stopping at every waypoint at `5.07 / 7.39 / 15.09 s`, and uniform speed scaling at `2.58 s`) across 10, 20, or 80 waypoints.
+- **Chapter 09 Ruckig vs TOPP-RA:** `<ruckig-vs-toppra>` splits Ruckig's extra duration into the middle-waypoint stop (`0.47 s`) and the jerk limit (`0.94 s` at `5 rad/s³`) across `1–1000 rad/s³`, replacing the jerk panel on chapter 08's phase-plane widget (`data-j-max` is ignored).
+- **Appendix A2 LP grid view:** `<toppra-phase-plane>` shows TOPP-RA's collocation dots and joint accelerations between gridpoints (up to `96 %` over `a_max` at 8 intervals, `12 %` at 64), with a matching static figure for the PDF and readers without JavaScript.
+- **Progress overview:** `python -m exercises progress` prints every chapter's check status, challenge scores vs par, capstone progress, and the next chapter in one table without storing state.
+- **Per-class check variants:** `--class-seed N` / `CLASS_SEED=N` rotates the random check inputs in chapters 01, 02, 04, and 05 for classes (`seed 0` keeps public checks unchanged; class grading requires course tag `1.4.0+`).
+- **Fairer monthly leaderboard:** scoring seeds stay secret until close; the thread publishes a salted SHA-256 commitment (`--new-seeds`) and reveals seeds and salt at close (`--scoring-seeds --salt --commitment`) so entries tuned to practice scenes can't win. See [Challenge leaderboard](Challenge-leaderboard).
+- **Modern look, zero third-party requests, and lighter pages:** Zensical's modern theme (white header, WCAG 2.2 AA contrast in light/dark at `320/375/1280 px`), self-hosted badges, no GitHub API header calls, pre-rendered KaTeX (omitted on formula-free pages), reserved widget/figure space, same-origin notebook downloads, and unit-bearing `aria-valuetext` on sliders.
+- **Docs and CI:** contributor setup fixes in `CONTRIBUTING.md`, a new `MAINTAINING.md` runbook, and parallel CI checks.
 
-- Remove helpers deprecated in v1.1.0 only in a major release, with a migration guide and the 1.x docs retained.
-- Possible extensions include a 7-DOF arm lesson and an appendix A3 nearest-neighbour explorer; neither is part of the released course.
+## What's next
+
+- **Persona testing:** simulated-persona usability, accessibility, and multi-platform testing across the live v1.4 site, repository, wiki, and companion videos.
+- **Launch:** public course launch and community announcement once live post-release verification settles.
+- **v2.0 (targeted for Q2 2027):** remove helpers deprecated in v1.1.0 only in a major release, with a migration guide and the 1.x docs retained (`/v1/` alongside `/v2/`).
+- **Optional extras:** possible future additions such as a 7-DOF arm lesson or an appendix A3 nearest-neighbour explorer (neither is part of the released course).
 
 Follow [releases](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases) for shipped versions and [Ideas](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/ideas) for proposals.

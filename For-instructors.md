@@ -1,12 +1,12 @@
 # For Instructors
 
-**The instructor kit shipped in v1.3.0.** Start with the [Teaching Guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/) for the 4-week module, 10-week elective and assignment plans. The [instructor kit README](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.3.0/instructor/README.md) is the source for setup and grading commands.
+**The instructor kit first shipped in v1.3.0; per-class exercise variants shipped in v1.4.0.** Start with the [Teaching Guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/) for the 4-week module, 10-week elective and assignment plans. The [instructor kit README](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.4.0/instructor/README.md) is the source for setup and grading commands.
 
 ## Pin the class to one release
 
-Use `instructor/classroom.sh template v1.3.0 my-class-template` to prepare a release-pinned template, then the kit's `repos` command to provision student repositories from a roster. Review its dry run before applying it.
+Use `instructor/classroom.sh template v1.4.0 my-class-template` to prepare a release-pinned template, then the kit's `repos` command to provision student repositories from a roster. Review its dry run before applying it.
 
-Keep the template and `COURSE_REF` on the same tag for the term. The [latest docs](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/) follow new releases, and `/v1/` holds the newest 1.x docs rather than a fixed patch. Use the [v1.3.0 PDF and offline site zip](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.3.0) when you need a fixed reading copy. Released docs pin source and Colab links to their tag; the shared `/lite/` browser app is not version-pinned.
+Keep the template and `COURSE_REF` on the same tag for the term. The [latest docs](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/) follow new releases, and `/v1/` holds the newest 1.x docs rather than a fixed patch. Use the [v1.4.0 PDF and offline site zip](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v1.4.0) when you need a fixed reading copy. Released docs pin source and Colab links to their tag; the shared `/lite/` browser app is not version-pinned.
 
 ## Material ready for class
 
@@ -32,11 +32,11 @@ The [Teaching Guide's grading plan](https://autonomics-labs.github.io/arm-planni
 - **Browser beta:** notebooks 01–07 and 10 run through **Run in your browser** buttons at the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map), using the shared `/lite/` app without accounts. Allow about 55 MB for the first visit and have students download their work. The disclosed `toppra_lite` timing fallback does not support notebook 08's solver internals or notebook 09's Ruckig.
 - **Colab:** all ten notebooks have badges in the course map; use it for 08–09 when local installation is unavailable.
 - **Local:** follow [00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/) with `pip install -e ".[all,notebooks]"`. Mac/ARM learners need a compiler and TOPP-RA 0.6.3 until compatible newer wheels exist.
-- **Docker:** use the [Docker guide](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.3.0/docker/README.md), including for macOS below 15. Meshcat's host port is 7001; see [Troubleshooting](Troubleshooting#2-meshcat-viewer-and-port-issues).
+- **Docker:** use the [Docker guide](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.4.0/docker/README.md), including for macOS below 15. Meshcat's host port is 7001; see [Troubleshooting](Troubleshooting#2-meshcat-viewer-and-port-issues).
 
-## Coming in v1.4
+## Class variants and progress (v1.4.0)
 
-Per-class **exercise check variants**, a progress command and the chapter 07/09 comparison widgets are being staged. They are not available in v1.3.0. Challenge scene variants already exist; see the [Roadmap](Roadmap).
+`python -m exercises check NN --class-seed N`, `tools/grade_class.py --class-seed N`, and `CLASS_SEED=N instructor/classroom.sh collect` rotate random check inputs in chapters 01, 02, 04 and 05 (`seed 0` keeps public checks unchanged; class grading needs `1.4.0+`). Learners can inspect their status with `python -m exercises progress`, and chapters 07 and 09 include live comparison widgets. See the [Roadmap](Roadmap).
 
 ## Share how your class went
 
