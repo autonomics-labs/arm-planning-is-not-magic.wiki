@@ -2,7 +2,7 @@
 
 Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https://github.com/autonomics-labs/arm-planning-is-not-magic)**.
 
-> **Current release: v2.1.0.** Read the chapters, notebooks, figures, widgets, glossary and teaching guide on the **[course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. This wiki holds practical help and community guides that point back to that material. Returning from an earlier version? See [What's new since v1.0](Whats-new-since-v1.0).
+> **Current release: v2.1.0.** Read the chapters, notebooks, figures, widgets and glossary on the **[course site](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)**. This wiki holds practical help and community guides that point back to that material. Returning from an earlier version? See [What's new since v1.0](Whats-new-since-v1.0).
 
 ## Start here
 
@@ -31,7 +31,7 @@ Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https:
 | **[FAQ](FAQ)** | Prerequisites, browser notebooks, versioned docs, progress view, platforms, public solutions and privacy |
 | **[Troubleshooting](Troubleshooting)** | Install fixes, TOPP-RA on Mac/ARM, browser notebooks, the 3D viewer (viser) and sandbox setup |
 | **[Roadmap](Roadmap)** | Released v1.2.0–v2.1.0 work and what's next |
-| **[For instructors](For-instructors)** | Teaching guide, release-pinned classes, class variants, sandboxed grading, slides and handouts |
+| **[For instructors](For-instructors)** | The teaching guide on request, release-pinned classes, class variants, sandboxed grading, slides and handouts |
 | **[Contributing paths](Contributing-paths)** | Teaching fixes, issues, new material and the release workflow |
 | **[Challenges](Challenge-leaderboard)** | Run the three challenges and share your results and approach in Show and tell |
 

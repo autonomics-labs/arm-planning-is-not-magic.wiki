@@ -1,6 +1,6 @@
 # For Instructors
 
-**The instructor kit first shipped in v1.3.0; per-class exercise variants shipped in v1.4.0.** Start with the [Teaching Guide](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/) for the 4-week module, 10-week elective and assignment plans. The [instructor kit README](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.1.0/instructor/README.md) is the source for setup and grading commands.
+**The instructor kit first shipped in v1.3.0; per-class exercise variants shipped in v1.4.0.** The teaching guide (the 4-week module, 10-week elective and assignment plans) is shared with instructors on request: the [For instructors](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/) page links the access form. The [instructor kit README](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.1.0/instructor/README.md) is the source for setup and grading commands.
 
 ## Pin the class to one release
 
@@ -25,7 +25,7 @@ The template installs `instructor/exercise-checks.yml` for feedback on each push
 
 Full points require all checks to pass; untouched stubs and failures get 0. A pytest exit code alone is insufficient because waiting stubs are skipped. Copied/imported-reference and checker-access flags prompt an oral check. The checks run in the same process as the student's code, so the grader is not a proof of understanding or tamper-proof assessment.
 
-The [Teaching Guide's grading plan](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/#suggested-graded-assignments) weights auto-checked completion at about 20 %, with prediction journals, challenges and a final project assessing understanding.
+The teaching guide's grading plan (on request, see [For instructors](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/)) weights auto-checked completion at about 20 %, with prediction journals, challenges and a final project assessing understanding.
 
 ## Choose a lab route
 
