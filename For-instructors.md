@@ -1,12 +1,12 @@
 # For Instructors
 
-**The instructor kit first shipped in v1.3.0; per-class exercise variants shipped in v1.4.0.** The teaching guide (the 4-week module, 10-week elective and assignment plans) is shared with instructors on request: the [For instructors](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/) page links the access form. The [instructor kit README](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.1.0/instructor/README.md) is the source for setup and grading commands.
+**The instructor kit first shipped in v1.3.0; per-class exercise variants shipped in v1.4.0.** The teaching guide (the 4-week module, 10-week elective and assignment plans) is shared with instructors on request: the [For instructors](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/) page links the access form. The [instructor kit README](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.2.0/instructor/README.md) is the source for setup and grading commands.
 
 ## Pin the class to one release
 
-Use `instructor/classroom.sh template v2.1.0 my-class-template` (or the newest `v2.1.x` tag) to prepare a release-pinned template, then the kit's `repos` command to provision student repositories from a roster. Review its dry run before applying it.
+Use `instructor/classroom.sh template v2.2.0 my-class-template` (or the newest `v2.2.x` tag) to prepare a release-pinned template, then the kit's `repos` command to provision student repositories from a roster. Review its dry run before applying it.
 
-Keep the template and `COURSE_REF` on the same tag for the term. **2.1 is supported for a term:** only fixes ship as `v2.1.x`, none of them changes a check, an exercise's answer or a challenge's par, and from 2.0 on a minor release keeps getting fixes for six months after the next one, so moving to the newest `v2.1.x` mid-term is safe, and a class already on `v2.0.x` can finish its term there ([the support window](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/MAINTAINING.md#the-support-window)). The [latest docs](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/) follow new releases, and `/v2/` holds the newest 2.x docs rather than a fixed patch (`/v1/` keeps the newest 1.x). Use the [v2.1.0 PDF and lab handouts](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v2.1.0) when you need a fixed reading copy. Released docs pin source and Colab links to their tag; the shared `/lite/` browser app is not version-pinned.
+Keep the template and `COURSE_REF` on the same tag for the term. **2.2 is supported for a term:** only fixes ship as `v2.2.x`, none of them changes a check, an exercise's answer or a challenge's par, and from 2.0 on a minor release keeps getting fixes for six months after the next one, so moving to the newest `v2.2.x` mid-term is safe, and a class already on `v2.1.x` can finish its term there ([the support window](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/MAINTAINING.md#the-support-window)). The [latest docs](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/) follow new releases, and `/v2/` holds the newest 2.x docs rather than a fixed patch (`/v1/` keeps the newest 1.x). Use the [v2.2.0 PDF and lab handouts](https://github.com/autonomics-labs/arm-planning-is-not-magic/releases/tag/v2.2.0) when you need a fixed reading copy. Released docs pin source and Colab links to their tag; the shared `/lite/` browser app is not version-pinned.
 
 ## Material ready for class
 
@@ -25,14 +25,14 @@ The template installs `instructor/exercise-checks.yml` for feedback on each push
 
 Full points require all checks to pass; untouched stubs and failures get 0. A pytest exit code alone is insufficient because waiting stubs are skipped. Copied/imported-reference and checker-access flags prompt an oral check. The checks run in the same process as the student's code, so the grader is not a proof of understanding or tamper-proof assessment.
 
-The teaching guide's grading plan (on request, see [For instructors](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/)) weights auto-checked completion at about 20 %, with prediction journals, challenges and a final project assessing understanding.
+The teaching guide (on request, see [For instructors](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/)) has a grading plan that weights the auto-checked part lightly and grades understanding through prediction journals, challenges and a final project.
 
 ## Choose a lab route
 
 - **Browser beta:** notebooks 01–07 and 10 run through **Run in your browser** buttons at the [course map](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#course-map), using the shared `/lite/` app without accounts. Allow about 55 MB for the first visit and have students download their work. The disclosed `toppra_lite` timing fallback does not support notebook 08's solver internals or notebook 09's Ruckig.
 - **Colab:** all ten notebooks have badges in the course map; use it for 08–09 when local installation is unavailable.
 - **Local:** follow [00 Setup](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/00_setup/) with `pip install -e ".[all,notebooks]"`. Mac/ARM learners need a compiler and TOPP-RA 0.6.3 until compatible newer wheels exist.
-- **Docker:** use the [Docker guide](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.1.0/docker/README.md), including for macOS below 15. The 3D viewer is at `http://localhost:8080`, published on the host's `127.0.0.1` only; see [Troubleshooting](Troubleshooting#2-3d-viewer-viser-and-port-issues).
+- **Docker:** use the [Docker guide](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.2.0/docker/README.md), including for macOS below 15. The 3D viewer is at `http://localhost:8080`, published on the host's `127.0.0.1` only; see [Troubleshooting](Troubleshooting#2-3d-viewer-viser-and-port-issues).
 
 ## Class variants and progress (v1.4.0)
 
@@ -40,4 +40,4 @@ The teaching guide's grading plan (on request, see [For instructors](https://aut
 
 ## Share how your class went
 
-Ask in [Lessons](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/lessons), share adaptations in [Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell), and use the [citation guidance](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/teaching_guide/#how-to-cite) in slides and handouts.
+Ask in [Lessons](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/lessons), share adaptations in [Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell), and cite the course in slides and handouts with its [`CITATION.cff`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/CITATION.cff) (GitHub's "Cite this repository" button).
