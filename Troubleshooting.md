@@ -122,7 +122,7 @@ From v2.0.0 the 3D viewer is [viser](https://github.com/viser-project/viser); Me
 
 ## 6. Sandboxed grading and macOS CI
 
-- **"Refusing to grade" / missing sandbox image:** `instructor/classroom.sh collect` needs `SANDBOX_IMAGE` (since v1.3.0); a maintainer's by-hand re-score of a challenge entry uses the same image (`python tools/sandbox.py --image ...`). Build the course image with `cd docker && docker compose build`, then set `SANDBOX_IMAGE=arm-planning-is-not-magic:latest`. Follow the [instructor kit](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v1.4.0/instructor/README.md) or [leaderboard guide](Challenge-leaderboard). The explicit `--unsafe-host` escape runs code on your machine; use it only for code you trust.
+- **"Refusing to grade" / missing sandbox image:** `instructor/classroom.sh collect` needs `SANDBOX_IMAGE` (since v1.3.0); trying someone's posted challenge entry uses the same image (`python tools/sandbox.py --image ...`). Build the course image with `cd docker && docker compose build`, then set `SANDBOX_IMAGE=arm-planning-is-not-magic:latest`. Follow the [instructor kit](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.1.0/instructor/README.md) or [challenges guide](Challenge-leaderboard). The explicit `--unsafe-host` escape runs code on your machine; use it only for code you trust.
 - **macOS CI waits about 15 minutes and runs no steps:** GitHub may not have a hosted macOS runner available. This is a runner-assignment failure, not a test hang. Since v1.2.2, macOS runs in a separate advisory **CI (macOS)** workflow so capacity outages do not fail release CI. Actual test failures still appear there and need investigation.
 
 ## Still stuck?

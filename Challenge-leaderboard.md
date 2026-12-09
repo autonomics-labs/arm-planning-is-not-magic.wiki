@@ -1,15 +1,16 @@
-# Challenge Leaderboard
+# Challenges
 
-**Multi-seed scoring shipped in v1.2.0; sandboxed maintainer verification shipped in v1.2.2; hidden scoring seeds shipped in v1.4.0.** The current course release is v2.1.0. Check [Discussions → Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell) for a monthly thread; this wiki is the guide, and the place where each month's final tables are kept.
+**There is no monthly challenge, no leaderboard and no ranking.** Run the challenges on your own machine, then share your results and your approach in [Discussions → Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell). The current course release is v2.1.0.
 
-## Practise locally
+## Run them
 
 Edit `exercises/my_challenges.py` and compare your entry with the course's reference ("par"):
 
 ```bash
 python -m exercises challenge
 python -m exercises challenge --json
-python -m exercises challenge --scene-seed 0   # public practice scene only
+python -m exercises challenge --scene-seed 0   # the public demo 00 scene only
+python -m exercises challenge --scene-seed 17 42 91   # any other seeds
 ```
 
 The three challenges (lower wins):
@@ -18,34 +19,16 @@ The three challenges (lower wins):
 2. **`shortest-path`:** joint-space path length in radians on those scenes.
 3. **`fastest-trajectory`:** duration of a trajectory within velocity/acceleration limits and 0.01 rad of the given path.
 
-Default scoring uses scene seeds **1, 2 and 3**. The score is the median, and an entry that fails any variant is invalid. Compare entry and par in the same environment: macOS BLAS rounding can differ by a few checks. Public verification uses Linux.
+Default scoring uses scene seeds **1, 2 and 3**. The score is the median, and an entry that fails any variant is invalid. Try other seeds too: an entry tuned to the ones it practised on may not hold up on new ones. Compare entry and par in the same environment: macOS BLAS rounding can differ by a few checks.
 
 Full rules are on the [Exercises page](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/exercises/) and in [`exercises/challenges.py`](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/v2.1.0/exercises/challenges.py).
 
-## Submit and verify
+## Share your results
 
-**From v1.5.0, a month's entries are re-scored by hand.** The leaderboard validator (`tools/validate_challenge.py`)
-and its committed hidden seeds were removed until the challenge has regular entrants. The challenge itself is
-unchanged.
-
-- **Practise on the public seeds, then submit:** post the JSON from `python -m exercises challenge --json` (seeds 1, 2
-  and 3) and a link to your `my_challenges.py` in the month's thread. The JSON's `entry_sha256` pins the file you
-  entered, so don't change it after posting.
-- **The scoring seeds are picked after the deadline:** the maintainer posts three new seeds in the thread once entries
-  close, so nobody can tune an entry to them. An entry tuned to the practice scenes wins nothing: new seeds move the
-  goal, the obstacles and the timing path.
-- **A maintainer reads every entry, then re-scores it in the sandbox** (`tools/sandbox.py`: Docker, no network, a
-  read-only copy of the course, limits on memory, CPUs, processes, output and time), with the stock command:
-  `python -m exercises challenge --scene-seed S1 S2 S3 --json`. An entry that fails a seed is disqualified from that
-  challenge.
-- **Anyone can check the result:** run the same command on your own copy, with the posted seeds.
-- **Fewest-checks needs reading:** its count is measured inside the entry, so an entry that reaches into the scorer or
-  the collision checker beyond ordinary calls doesn't rank on fewest-checks. Its other scores still count.
-- **Each month's tables** go on this page under the month's heading, with the seeds and the course version, so the
-  ranking can be re-checked later.
-
-The maintainer's steps live in
-[MAINTAINING.md, section 2](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/MAINTAINING.md#2-every-month-the-challenge).
+- **Post in [Show and tell](https://github.com/autonomics-labs/arm-planning-is-not-magic/discussions/categories/show-and-tell):** the JSON from `python -m exercises challenge --json` and a few lines on your approach; add your `my_challenges.py` if you like. The JSON's `entry_sha256`, `scene_seeds` and `course_version` say which file, seeds and release the scores came from.
+- **Posted results are your own runs:** nobody re-scores, verifies or ranks them. Anyone can run your file on their own copy with the same seeds.
+- **Fewest-checks is only fair** when the entry just calls `robot.in_collision()` or `state_space.is_valid()`: its count is measured inside the entry, so one that reaches into the scorer or the collision checker has no fair fewest-checks score. Sharing your code shows it.
+- **Running someone else's entry?** It's untrusted code: read it first, and run it in the course's sandbox (`tools/sandbox.py`), as [MAINTAINING.md](https://github.com/autonomics-labs/arm-planning-is-not-magic/blob/master/MAINTAINING.md) (section 2) shows.
 
 ## A longer project
 

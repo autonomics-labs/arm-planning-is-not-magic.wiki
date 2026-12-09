@@ -6,7 +6,7 @@
 - [Roadmap](Roadmap)
 - [For instructors](For-instructors)
 - [Contributing paths](Contributing-paths)
-- [Challenge leaderboard](Challenge-leaderboard)
+- [Challenges](Challenge-leaderboard)
 
 ### Course & Community
 - [Docs site (course & widgets)](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/)

@@ -38,7 +38,7 @@ See [Troubleshooting](Troubleshooting) for compiler setup and alternatives. The 
 - **OMPL across platforms:** a fixed seed can still give different paths across OS, CPU or OMPL versions. OMPL honours its seed once per process.
 - **Shortcutting:** demo 00's smoothing can vary unless NumPy's random generator is seeded.
 - **Flags:** some `--headless` demos reduce the run count or planning timeout. Compare runs with the same flags.
-- **BLAS rounding:** macOS can differ from Linux by a few collision checks. Challenge and capstone scores use the median across scene variants; public leaderboard verification uses one Linux environment for both entry and par.
+- **BLAS rounding:** macOS can differ from Linux by a few collision checks. Challenge and capstone scores use the median across scene variants; compare an entry and par in the same environment.
 
 ## What is new after the main course?
 

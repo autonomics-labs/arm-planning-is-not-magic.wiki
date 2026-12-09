@@ -28,7 +28,7 @@
 - **Three ways in:** browser widgets, Colab notebooks or a full local install, explained on the [home page](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#three-ways-in).
 - **Jacobian ellipse explorer:** see how damping bounds joint speed near a singularity in [chapter 02](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/02_forward_kinematics/).
 - **More robots:** UR3e and UR10e models alongside the UR5, selectable in demos 00 and 07.
-- **Fairer challenges:** median scores over three seeded scene variants, JSON results and a maintainer validator. See [Challenge leaderboard](Challenge-leaderboard).
+- **Fairer challenges:** median scores over three seeded scene variants, JSON results and a maintainer validator. See [Challenges](Challenge-leaderboard).
 - **Trajectory export:** `derivatives=True` returns the parameterizer's own velocities and accelerations, with ROS-shaped JSON and CSV export.
 - **MoveIt 2 bridge:** the optional appendix A4 (from v1.5.0, part of [chapter 12](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/)) maps course concepts to MoveIt and exports the demo scene without requiring ROS for the course.
 - **Docs and community:** better search, accessibility and privacy documentation, triage and mentoring guidance, and links to the narrated videos and this wiki.
@@ -65,7 +65,7 @@ The docs now build with **Zensical**. This release keeps the familiar light/dark
 - **Appendix A2 LP grid view:** `<toppra-phase-plane>` shows TOPP-RA's collocation dots and joint accelerations between gridpoints (up to `96 %` over `a_max` at 8 intervals, `12 %` at 64), with a matching static figure for the PDF and readers without JavaScript.
 - **Progress overview:** `python -m exercises progress` prints every chapter's check status, challenge scores vs par, capstone progress, and the next chapter in one table without storing state.
 - **Per-class check variants:** `--class-seed N` / `CLASS_SEED=N` rotates the random check inputs in chapters 01, 02, 04, and 05 for classes (`seed 0` keeps public checks unchanged; class grading requires course tag `1.4.0+`).
-- **Fairer monthly leaderboard:** scoring seeds stay secret until close; the thread publishes a salted SHA-256 commitment (`--new-seeds`) and reveals seeds and salt at close (`--scoring-seeds --salt --commitment`) so entries tuned to practice scenes can't win. See [Challenge leaderboard](Challenge-leaderboard).
+- **Fairer monthly leaderboard:** scoring seeds stay secret until close; the thread publishes a salted SHA-256 commitment (`--new-seeds`) and reveals seeds and salt at close (`--scoring-seeds --salt --commitment`) so entries tuned to practice scenes can't win. See [Challenges](Challenge-leaderboard).
 - **Modern look, zero third-party requests, and lighter pages:** Zensical's modern theme (white header, WCAG 2.2 AA contrast in light/dark at `320/375/1280 px`), self-hosted badges, no GitHub API header calls, pre-rendered KaTeX (omitted on formula-free pages), reserved widget/figure space, same-origin notebook downloads, and unit-bearing `aria-valuetext` on sliders.
 - **Docs and CI:** contributor setup fixes in `CONTRIBUTING.md`, a new `MAINTAINING.md` runbook, and parallel CI checks.
 

@@ -33,7 +33,7 @@ Welcome to the practical companion wiki for **[Arm Planning Is Not Magic](https:
 | **[Roadmap](Roadmap)** | Released v1.2.0–v2.1.0 work and what's next |
 | **[For instructors](For-instructors)** | Teaching guide, release-pinned classes, class variants, sandboxed grading, slides and handouts |
 | **[Contributing paths](Contributing-paths)** | Teaching fixes, issues, new material and the release workflow |
-| **[Challenge leaderboard](Challenge-leaderboard)** | Public practice, submissions, and each month's entries re-scored by hand in the sandbox |
+| **[Challenges](Challenge-leaderboard)** | Run the three challenges and share your results and approach in Show and tell |
 
 ## Key links
 
